@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Products - Lio Salon</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/products.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-scissors"></i>
+                <span>LIO Salon</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/services}">Services</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a th:href="@{/booking}">Book Now</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a th:href="@{/products}" class="active">Products</a></li>
+                <li><a href="#location">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carousel Section -->
+    <section class="carousel-section">
+        <div class="carousel-background">
+            <img src="/images/beardtrimming.jpg" alt="Product Banner" class="carousel-bg-img">
+            <div class="carousel-overlay"></div>
+        </div>
+        <div class="carousel-content">
+            <h2 class="carousel-title">Makeup That Elevates Your Look</h2>
+            <p class="carousel-subtitle">From day glow to night. Find your perfect finish.</p>
+        </div>
+        <button class="carousel-prev" onclick="moveSlide(-1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-next" onclick="moveSlide(1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="carousel-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+        </div>
+    </section>
+
+    <!-- Essential Glamour Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Essential Glamour for You</h2>
+            
+            <button class="shop-category-btn">
+                <i class="fas fa-shopping-bag"></i>
+                SHOP BY CATEGORY
+            </button>
+
+            <!-- Product Categories Grid -->
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-image" style="background: url('https://images.unsplash.com/photo-1596462502278-af407713571d?w=400') center/cover;"></div>
+                    <div class="category-overlay">
+                        <p>Skincare</p>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-image" style="background: url('https://images.unsplash.com/photo-1564084876-42a3faa31c73?w=400') center/cover;"></div>
+                    <div class="category-overlay">
+                        <p>Hair Care</p>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-image" style="background: url('https://images.unsplash.com/photo-1596462502278-af407713571d?w=400') center/cover;"></div>
+                    <div class="category-overlay">
+                        <p>Makeup</p>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-image" style="background: url('https://images.unsplash.com/photo-1556233867008-a5e18e91f0a5?w=400') center/cover;"></div>
+                    <div class="category-overlay">
+                        <p>Face Serums</p>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-image" style="background: url('https://images.unsplash.com/photo-1571875285973-91c860e91b00?w=400') center/cover;"></div>
+                    <div class="category-overlay">
+                        <p>Beauty Kits</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            
+            <div class="products-grid">
+                <!-- Product Card 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1596462502278-af407713571d?w=300&h=300&fit=crop" alt="Luxury Lipstick">
+                        <div class="product-badge">NEW</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Luxury Lipstick Collection</h3>
+                        <p class="product-category">Makeup</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(128)</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$24.99</span>
+                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1564084876-42a3faa31c73?w=300&h=300&fit=crop" alt="Hair Care Oil">
+                        <div class="product-badge sale">SALE</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Premium Hair Care Oil</h3>
+                        <p class="product-category">Hair Care</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(95)</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price"><s>$32.99</s> $19.99</span>
+                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1631197307518-464ad64e63e1?w=300&h=300&fit=crop" alt="Face Serum">
+                        <div class="product-badge">NEW</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Hydrating Face Serum</h3>
+                        <p class="product-category">Skincare</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(156)</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$28.99</span>
+                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1596462502278-af407713571d?w=300&h=300&fit=crop" alt="Eye Shadow Palette">
+                        <div class="product-badge">TRENDING</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Professional Eye Shadow Palette</h3>
+                        <p class="product-category">Makeup</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(203)</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$34.99</span>
+                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1556233867008-a5e18e91f0a5?w=300&h=300&fit=crop" alt="Face Moisturizer">
+                        <div class="product-badge sale">SALE</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Luxury Face Moisturizer</h3>
+                        <p class="product-category">Skincare</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(178)</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price"><s>$45.99</s> $29.99</span>
+                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1571875285973-91c860e91b00?w=300&h=300&fit=crop" alt="Beauty Kit">
+                        <div class="product-badge">NEW</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>Complete Beauty Kit</h3>
+                        <p class="product-category">Beauty Kits</p>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(241)</span>
+                        </div>
+                        <div class="product-footer">
+                            <span class="product-price">$59.99</span>
+                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About LIO Salon</h4>
+                    <p>Your ultimate destination for beauty, wellness, and self-care services.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a th:href="@{/}">Home</a></li>
+                        <li><a th:href="@{/services}">Services</a></li>
+                        <li><a th:href="@{/booking}">Book Now</a></li>
+                        <li><a th:href="@{/products}">Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📍 123 Beauty Street, City</p>
+                    <p>📞 +1 (555) 123-4567</p>
+                    <p>✉️ info@liosaloon.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LIO Salon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        let slideIndex = 0;
+
+        function moveSlide(n) {
+            const slides = document.querySelectorAll('.carousel-slide');
+            slideIndex += n;
+            if (slideIndex >= slides.length) {
+                slideIndex = 0;
+            }
+            if (slideIndex < 0) {
+                slideIndex = slides.length - 1;
+            }
+            updateCarousel();
+        }
+
+        function currentSlide(n) {
+            slideIndex = n;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.dot');
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+        }
+
+        // Mobile menu toggle
+        document.getElementById('hamburger').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+
+        // Cart button functionality
+        document.querySelectorAll('.btn-cart').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Product added to cart!');
+            });
+        });
+
+        // Shop by category button
+        document.querySelector('.shop-category-btn').addEventListener('click', function() {
+            alert('Filter by category feature coming soon!');
+        });
+    </script>
+</body>
+</html>

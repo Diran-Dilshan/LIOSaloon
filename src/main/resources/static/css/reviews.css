@@ -1,0 +1,329 @@
+/* ===== REVIEWS PAGE CSS ===== */
+
+/* Reviews Banner */
+.reviews-banner {
+    background: linear-gradient(135deg, #009B8A 0%, #006B60 100%);
+    color: white;
+    padding: 120px 0;
+    text-align: center;
+}
+
+.reviews-banner-content h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.reviews-banner-content p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+/* Overall Rating Section */
+.overall-rating {
+    padding: 60px 0;
+    background: white;
+}
+
+.rating-summary {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.rating-score {
+    text-align: center;
+}
+
+.big-rating {
+    font-size: 4rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.star-display {
+    font-size: 1.8rem;
+    color: #ffb800;
+    margin-bottom: 15px;
+    letter-spacing: 5px;
+}
+
+.rating-count {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+/* Rating Breakdown */
+.rating-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rating-bar {
+    display: grid;
+    grid-template-columns: 80px 1fr 50px;
+    gap: 15px;
+    align-items: center;
+}
+
+.rating-label {
+    text-align: right;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.progress-bar {
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #009B8A 0%, #006B60 100%);
+    transition: width 0.3s ease;
+}
+
+.rating-percent {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Filter Section */
+.reviews-filter-section {
+    padding: 40px 0;
+    background: #f9f9f9;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filter-btn {
+    padding: 10px 25px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    color: var(--text-dark);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: linear-gradient(135deg, #009B8A 0%, #006B60 100%);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Reviews Section */
+.reviews-section {
+    padding: 60px 0;
+    background: white;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 3rem;
+}
+
+.review-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.review-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 155, 138, 0.15);
+    transform: translateY(-5px);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.reviewer-info {
+    display: flex;
+    gap: 15px;
+}
+
+.reviewer-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #009B8A 0%, #006B60 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.reviewer-info h4 {
+    margin: 0 0 5px 0;
+    color: var(--secondary-color);
+    font-size: 1rem;
+}
+
+.review-date {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.review-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.review-rating i {
+    color: #ffb800;
+    font-size: 0.9rem;
+}
+
+.review-title {
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+.review-text {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.review-service {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #fff0f7;
+    color: var(--primary-color);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.review-helpful {
+    margin-top: 15px;
+}
+
+.helpful-btn {
+    padding: 8px 15px;
+    background: #f0f0f0;
+    color: var(--text-dark);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.helpful-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Write Review Section */
+.write-review-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+}
+
+.review-form-container {
+    max-width: 700px;
+    margin: 3rem auto;
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.rating-input {
+    display: flex;
+    gap: 10px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.rating-input input {
+    display: none;
+}
+
+.star-label {
+    font-size: 2rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.rating-input input:checked ~ .star-label,
+.star-label:hover,
+.star-label:hover ~ .star-label {
+    color: #ffb800;
+    transform: scale(1.1);
+}
+
+.review-submit-btn {
+    width: 100%;
+    padding: 14px 30px;
+    background: linear-gradient(135deg, #009B8A 0%, #006B60 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.review-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 155, 138, 0.3);
+}
+
+@media (max-width: 768px) {
+    .rating-summary {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .reviews-banner-content h1 {
+        font-size: 2rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Lio Salon</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .services-banner {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200') center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .services-banner h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .services-banner p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        /* Services Description Section */
+        .services-description {
+            padding: 60px 0;
+            background: #f9f9f9;
+        }
+
+        .services-description .section-title {
+            margin-bottom: 2rem;
+        }
+
+        .description-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* Services with Images */
+        .services-with-images {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .service-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .service-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .service-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .service-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 400px;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .service-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .service-info h3 {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .service-info i {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        .service-info p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .service-features li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .service-item {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .service-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .service-image {
+                height: 300px;
+            }
+
+            .service-info h3 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .services-container {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .service-category {
+            margin-bottom: 6rem;
+        }
+
+        .category-title {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 3px solid var(--gradient);
+            padding-bottom: 1rem;
+        }
+
+        .category-title i {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-detail {
+            background: var(--accent-color);
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-detail::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .service-detail:hover::before {
+            left: 100%;
+        }
+
+        .service-detail:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-left-color: #ff8fab;
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .service-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .service-description {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .service-details-info {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .detail-value {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .service-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-book {
+            flex: 1;
+            padding: 12px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-book:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-info {
+            flex: 1;
+            padding: 12px;
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-info:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8e9d5 0%, #ffffff 100%);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .price-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .price-badge {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .price-currency {
+            font-size: 1.2rem;
+        }
+
+        /* Package Deals */
+        .package-deals {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .deal-card {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .deal-card::before {
+            content: '✨';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 5rem;
+            opacity: 0.1;
+        }
+
+        .deal-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .deal-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .deal-description {
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .deal-price {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .deal-includes {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .deal-includes li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .deal-includes li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .deal-includes li:last-child {
+            border-bottom: none;
+        }
+
+        .btn-deal {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-deal:hover {
+            background: #fff5f5;
+            transform: scale(1.02);
+        }
+
+        /* Benefits */
+        .service-benefits {
+            padding: 80px 0;
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item-card {
+            background: rgba(255, 107, 157, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid var(--primary-color);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .benefit-item-card:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .benefit-item-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .benefit-item-card:hover i {
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .services-banner h1 {
+                font-size: 2rem;
+            }
+
+            .services-banner p {
+                font-size: 1rem;
+            }
+
+            .category-title {
+                font-size: 1.5rem;
+            }
+
+            .services-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-scissors"></i>
+                <span>LIO Salon</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/services}" class="active">Services</a></li>
+                <li><a href="/#team">Team</a></li>
+                <li><a th:href="@{/booking}">Book Now</a></li>
+                <li><a href="/#testimonials">Reviews</a></li>
+                <li><a th:href="@{/products}">Products</a></li>
+                <li><a href="/#location">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Banner -->
+    <section class="services-banner">
+        <div>
+            <h1>Our Premium Services</h1>
+            <p>Discover our wide range of professional beauty and grooming services</p>
+        </div>
+    </section>
+
+    <!-- Services Description Section -->
+    <section class="services-description">
+        <div class="container">
+            <h2 class="section-title">About Our Services</h2>
+            <div class="description-content">
+                <p>At LIO Salon, we provide comprehensive beauty and grooming services tailored to meet your unique needs. Our expert team uses premium products and the latest techniques to ensure you leave our salon feeling confident and beautiful. Whether you're looking for a simple haircut, a complete makeover, or specialized treatments, we have the perfect solution for you. Every service is delivered with care, professionalism, and attention to detail.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid with Cards -->
+    <section class="services-container">
+        <div class="container">
+            <h2 class="section-title">Our Signature Services</h2>
+            <div class="services-grid">
+                <!-- Hair Styling Service -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/hairstyling.jpg}" alt="Hair Styling">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Hair Styling</h3>
+                        <p class="service-card-desc">Expert haircuts and styling with the latest trends and techniques.</p>
+                        <p class="service-card-price">LKR 1,500.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Hair Coloring Service -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/haircoloring.jpg}" alt="Hair Coloring">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Hair Coloring</h3>
+                        <p class="service-card-desc">Premium hair coloring with international brands for vibrant results.</p>
+                        <p class="service-card-price">LKR 3,500.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Hair Spa Service -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/hairspatreatment.jpg}" alt="Hair Spa Treatment">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Hair Spa Treatment</h3>
+                        <p class="service-card-desc">Luxurious hair spa treatments to rejuvenate and nourish your hair.</p>
+                        <p class="service-card-price">LKR 3,000.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Facial Treatment Service -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/facialTreatment.jpg}" alt="Facial Treatment">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Facial Treatment</h3>
+                        <p class="service-card-desc">Professional facial treatments tailored to your skin type.</p>
+                        <p class="service-card-price">LKR 2,500.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Anti-Aging Facial -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/facialTreatment.jpg}" alt="Anti-Aging Facial">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Anti-Aging Facial</h3>
+                        <p class="service-card-desc">Advanced anti-aging treatment to reduce wrinkles and fine lines.</p>
+                        <p class="service-card-price">LKR 4,000.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Organic Skincare -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/facialTreatment.jpg}" alt="Organic Skincare">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Organic Skincare</h3>
+                        <p class="service-card-desc">Natural and organic skincare treatment using herbal products.</p>
+                        <p class="service-card-price">LKR 3,200.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Bridal Makeup -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/haircoloring.jpg}" alt="Bridal Makeup">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Bridal Makeup</h3>
+                        <p class="service-card-desc">Complete bridal makeup with trial and touch-up services.</p>
+                        <p class="service-card-price">LKR 25,000.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Party Makeup -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/haircoloring.jpg}" alt="Party Makeup">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Party Makeup</h3>
+                        <p class="service-card-desc">Glamorous makeup for parties and special events.</p>
+                        <p class="service-card-price">LKR 6,500.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Beard Styling -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/hairstyling.jpg}" alt="Beard Styling">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Beard Styling</h3>
+                        <p class="service-card-desc">Professional beard grooming, trimming, and styling.</p>
+                        <p class="service-card-price">LKR 800.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Men's Haircut -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/hairstyling.jpg}" alt="Men's Haircut">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Men's Haircut</h3>
+                        <p class="service-card-desc">Classic and modern men's haircuts with precision cutting.</p>
+                        <p class="service-card-price">LKR 1,200.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Nail Extensions -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/haircoloring.jpg}" alt="Nail Extensions">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Nail Extensions</h3>
+                        <p class="service-card-desc">Beautiful gel and acrylic nail extensions with professional application.</p>
+                        <p class="service-card-price">LKR 2,000.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Nail Art -->
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img th:src="@{/images/haircoloring.jpg}" alt="Nail Art">
+                    </div>
+                    <div class="service-card-content">
+                        <h3>Nail Art</h3>
+                        <p class="service-card-desc">Creative and intricate nail art designs for any occasion.</p>
+                        <p class="service-card-price">LKR 2,500.00</p>
+                        <a th:href="@{/booking}" class="service-card-btn">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Benefits -->
+    <section class="service-benefits">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Why Choose LIO Salon</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Professional Experts</h3>
+                    <p>Highly trained and certified stylists with years of experience.</p>
+                </div>
+                <div class="benefit-item-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Premium Products</h3>
+                    <p>We use only international quality products for best results.</p>
+                </div>
+                <div class="benefit-item-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Hygienic Standards</h3>
+                    <p>Maintain highest hygiene and sanitation standards.</p>
+                </div>
+                <div class="benefit-item-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Customer Care</h3>
+                    <p>100% customer satisfaction is our priority.</p>
+                </div>
+                <div class="benefit-item-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Flexible Timing</h3>
+                    <p>Open 7 days a week with convenient appointment slots.</p>
+                </div>
+                <div class="benefit-item-card">
+                    <i class="fas fa-tag"></i>
+                    <h3>Competitive Pricing</h3>
+                    <p>Best value for money with special offers and discounts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Package Deals -->
+    <section class="package-deals">
+        <div class="container">
+            <h2 class="section-title">Special Package Deals</h2>
+            <div class="deals-grid">
+                <!-- Bridal Complete Package -->
+                <div class="deal-card">
+                    <h3>Bridal Complete Package</h3>
+                    <div class="price">LKR 65,000</div>
+                    <div class="savings">Save 15% off regular prices</div>
+                    <ul>
+                        <li>Bridal makeup with trial</li>
+                        <li>Hair styling and do</li>
+                        <li>Pre-bridal facial</li>
+                        <li>Mehndi-ready nail art</li>
+                    </ul>
+                    <a th:href="@{/booking}">Book Now</a>
+                </div>
+
+                <!-- Pamper & Glow Package -->
+                <div class="deal-card">
+                    <h3>Pamper & Glow</h3>
+                    <div class="price">LKR 8,500</div>
+                    <div class="savings">Save 20% off regular prices</div>
+                    <ul>
+                        <li>Premium facial treatment</li>
+                        <li>Hair spa session</li>
+                        <li>Manicure with polish</li>
+                        <li>Complimentary massage</li>
+                    </ul>
+                    <a th:href="@{/booking}">Book Now</a>
+                </div>
+
+                <!-- Party Ready Package -->
+                <div class="deal-card">
+                    <h3>Party Ready Package</h3>
+                    <div class="price">LKR 12,000</div>
+                    <div class="savings">Save 18% off regular prices</div>
+                    <ul>
+                        <li>Party makeup application</li>
+                        <li>Hair styling or coloring</li>
+                        <li>Nail art design</li>
+                        <li>Touch-up service</li>
+                    </ul>
+                    <a th:href="@{/booking}">Book Now</a>
+                </div>
+
+                <!-- Men's Premium Grooming -->
+                <div class="deal-card">
+                    <h3>Men's Premium Grooming</h3>
+                    <div class="price">LKR 3,500</div>
+                    <div class="savings">Save 12% off regular prices</div>
+                    <ul>
+                        <li>Professional haircut</li>
+                        <li>Beard styling & trim</li>
+                        <li>Facial grooming</li>
+                        <li>Aftershave treatment</li>
+                    </ul>
+                    <a th:href="@{/booking}">Book Now</a>
+                </div>
+
+                <!-- Girls' Glamour Package -->
+                <div class="deal-card">
+                    <h3>Girls' Glamour Package</h3>
+                    <div class="price">LKR 5,500</div>
+                    <div class="savings">Save 16% off regular prices</div>
+                    <ul>
+                        <li>Hair styling</li>
+                        <li>Basic makeup application</li>
+                        <li>Nail polish & art</li>
+                        <li>Eyebrow shaping</li>
+                    </ul>
+                    <a th:href="@{/booking}">Book Now</a>
+                </div>
+
+                <!-- Skin Care Specialist -->
+                <div class="deal-card">
+                    <h3>Skin Care Specialist</h3>
+                    <div class="price">LKR 7,500</div>
+                    <div class="savings">Save 22% off regular prices</div>
+                    <ul>
+                        <li>Anti-aging facial</li>
+                        <li>Organic skincare</li>
+                        <li>Skin consultation</li>
+                        <li>Home care kit</li>
+                    </ul>
+                    <a th:href="@{/booking}">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Benefits -->
+    <section class="service-benefits">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Why Our Services Stand Out</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item-card">
+                    <i class="fas fa-award"></i>
+                    <h3>Professional Experts</h3>
+                    <p>Certified and highly trained specialists with years of experience in beauty industry</p>
+                </div>
+                <div class="benefit-item-card">
+                    <i class="fas fa-bottle-water"></i>
+                    <h3>Premium Products</h3>
+                    <p>Only international brands and high-quality products for best results</p>
+                </div>
+                <div class="benefit-item-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Hygienic Standards</h3>
+                    <p>Strict hygiene protocols and sterilization of all equipment and tools</p>
+                </div>
+                <div class="benefit-item-card">
+                    <i class="fas fa-smile"></i>
+                    <h3>Customer Satisfaction</h3>
+                    <p>100% satisfaction guarantee with professional consultation and follow-up</p>
+                </div>
+                <div class="benefit-item-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Flexible Timing</h3>
+                    <p>Extended hours and easy rescheduling to fit your busy schedule</p>
+                </div>
+                <div class="benefit-item-card">
+                    <i class="fas fa-tags"></i>
+                    <h3>Competitive Pricing</h3>
+                    <p>Best value for money with attractive discounts and loyalty programs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LIO Salon</h3>
+                    <p>Your trusted partner in beauty and style. Discover our wide range of professional services.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a th:href="@{/}">Home</a></li>
+                        <li><a th:href="@{/services}">Services</a></li>
+                        <li><a th:href="@{/booking}">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +94 11 234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@liosaloon.lk</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LIO Salon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/94112345678" class="float-btn whatsapp" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+94112345678" class="float-btn phone">
+            <i class="fas fa-phone"></i>
+        </a>
+    </div>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>

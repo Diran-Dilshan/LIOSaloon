@@ -1,9 +1,21 @@
 /* ===== CONTACT PAGE CSS ===== */
 
+:root {
+    --primary-color: #FF5C8A;
+    --secondary-color: #2E2E2E;
+    --accent-color: #FFF1F5;
+    --text-dark: #2E2E2E;
+    --text-light: #2E2E2E;
+    --white: #FFF1F5;
+    --gradient: linear-gradient(135deg, #FF5C8A 0%, #E63E6D 60%, #8B5CF6 100%);
+    --accent-purple: #8B5CF6;
+    --accent-pink-dark: #E63E6D;
+}
+
 /* Contact Banner */
 .contact-banner {
-    background: linear-gradient(135deg, #009B8A 0%, #006B60 100%);
-    color: white;
+    background: var(--gradient);
+    color: var(--white);
     padding: 120px 0;
     text-align: center;
 }
@@ -22,7 +34,7 @@
 /* Contact Section */
 .contact-section {
     padding: 80px 0;
-    background: #f9f9f9;
+    background: var(--accent-color);
 }
 
 .contact-grid {
@@ -47,12 +59,12 @@
 .contact-icon {
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, #009B8A 0%, #006B60 100%);
+    background: linear-gradient(135deg, #FF5C8A 0%, #E63E6D 70%, #8B5CF6 100%);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--white);
     font-size: 1.5rem;
     flex-shrink: 0;
 }
@@ -88,12 +100,12 @@
 .social-icon {
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, #009B8A 0%, #006B60 100%);
+    background: linear-gradient(135deg, #FF5C8A 0%, #8B5CF6 100%);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--white);
     font-size: 1.3rem;
     transition: all 0.3s ease;
     text-decoration: none;
@@ -101,15 +113,16 @@
 
 .social-icon:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 155, 138, 0.3);
+    box-shadow: 0 10px 25px rgba(46, 46, 46, 0.25);
 }
 
 /* Contact Form */
 .contact-form {
-    background: white;
+    background: var(--white);
     padding: 40px;
     border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 10px 30px rgba(46, 46, 46, 0.15);
 }
 
 .contact-form h2 {
@@ -134,26 +147,28 @@
 .form-group textarea {
     width: 100%;
     padding: 12px 15px;
-    border: 2px solid #e0e0e0;
+    border: 2px solid var(--accent-pink-dark);
     border-radius: 8px;
     font-family: inherit;
     font-size: 0.95rem;
     transition: all 0.3s ease;
+    background: var(--accent-color);
+    color: var(--text-dark);
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 10px rgba(255, 107, 157, 0.2);
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
 }
 
 .contact-submit-btn {
     width: 100%;
     padding: 14px 30px;
-    background: linear-gradient(135deg, #009B8A 0%, #006B60 100%);
-    color: white;
+    background: var(--gradient);
+    color: var(--white);
     border: none;
     border-radius: 8px;
     font-weight: 600;
@@ -164,25 +179,26 @@
 
 .contact-submit-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0, 155, 138, 0.3);
+    box-shadow: 0 10px 25px rgba(46, 46, 46, 0.25);
 }
 
 /* Map Section */
 .map-section {
     padding: 80px 0;
-    background: white;
+    background: var(--white);
 }
 
 .map-container {
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--accent-purple);
+    box-shadow: 0 10px 30px rgba(46, 46, 46, 0.12);
 }
 
 /* FAQ Section */
 .faq-section {
     padding: 80px 0;
-    background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+    background: linear-gradient(135deg, #FFF1F5 0%, #FF5C8A 100%);
 }
 
 .faq-grid {
@@ -193,21 +209,22 @@
 }
 
 .faq-item {
-    background: white;
+    background: var(--white);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--accent-pink-dark);
+    box-shadow: 0 4px 15px rgba(46, 46, 46, 0.12);
     transition: all 0.3s ease;
 }
 
 .faq-item:hover {
-    box-shadow: 0 10px 30px rgba(255, 107, 157, 0.15);
+    box-shadow: 0 10px 30px rgba(46, 46, 46, 0.2);
 }
 
 .faq-question {
     padding: 25px;
-    background: linear-gradient(135deg, #009B8A 0%, #006B60 100%);
-    color: white;
+    background: linear-gradient(135deg, #E63E6D 0%, #8B5CF6 100%);
+    color: var(--white);
     display: flex;
     justify-content: space-between;
     align-items: center;

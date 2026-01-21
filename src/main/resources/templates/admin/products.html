@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Lio Saloon Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #2E2E2E;
+        }
+
+        .container-full {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #FF5C8A 0%, #E63E6D 100%);
+            padding: 30px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            padding: 0 20px 30px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-logo h2 {
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-logo img {
+            width: 64px;
+            height: auto;
+            border-radius: 12px;
+            background: white;
+            padding: 6px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: white;
+            padding-left: 25px;
+        }
+
+        .sidebar-menu-label {
+            padding: 15px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .submenu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: none;
+        }
+
+        .submenu.open {
+            display: block;
+        }
+
+        .submenu a {
+            padding-left: 45px;
+            font-size: 14px;
+        }
+
+        .submenu a:hover,
+        .submenu a.active {
+            padding-left: 50px;
+        }
+
+        .submenu-toggle {
+            position: relative;
+        }
+
+        .submenu-toggle::after {
+            content: "▾";
+            float: right;
+            transition: transform 0.2s ease;
+            opacity: 0.8;
+        }
+
+        .submenu-toggle.open::after {
+            transform: rotate(180deg);
+        }
+
+        .payments-submenu .submenu-toggle {
+            padding-left: 45px;
+            font-size: 14px;
+        }
+
+        .payments-submenu .submenu-toggle:hover,
+        .payments-submenu .submenu-toggle.open {
+            padding-left: 50px;
+        }
+
+        .payments-submenu .submenu {
+            padding-left: 0;
+        }
+
+        .payments-submenu .submenu a {
+            padding-left: 65px;
+            font-size: 13px;
+        }
+
+        .payments-submenu .submenu a:hover,
+        .payments-submenu .submenu a.active {
+            padding-left: 70px;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #2E2E2E;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-add {
+            background: #ff8a00;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(255, 138, 0, 0.25);
+        }
+
+        .btn-add:hover {
+            background: #f57c00;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: #fff;
+            width: min(760px, 92vw);
+            border-radius: 12px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            height: 85vh;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+            flex: 1;
+            max-height: calc(85vh - 130px);
+        }
+
+        .modal-footer {
+            padding: 16px 24px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: #fff;
+        }
+
+        .btn-secondary {
+            padding: 10px 22px;
+            background: #e5e7eb;
+            color: #374151;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: #2E2E2E;
+            margin: 20px 0 10px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #eee;
+            margin: 16px 0;
+        }
+
+        .dropzone {
+            border: 2px dashed #f59e0b;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            background: #fff7ed;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .dropzone:hover {
+            border-color: #f97316;
+            background: #fff1e6;
+        }
+
+        .dropzone input {
+            display: none;
+        }
+
+        .dropzone-preview {
+            width: 120px;
+            height: 120px;
+            margin: 10px auto 0;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid #f1f1f1;
+            background: #fff;
+            display: none;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2E2E2E;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 100%;
+            background: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-primary {
+            padding: 10px 22px;
+            background: #8B5CF6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: #7c3aed;
+        }
+
+        .table-section {
+            margin-top: 30px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            background: #f9fafb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #8B5CF6 0%, #7c3aed 100%);
+            color: white;
+        }
+
+        th {
+            padding: 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tbody tr:hover {
+            background: #FFF1F5;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #EDE9FE;
+            color: #6D28D9;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+        .muted {
+            color: #666;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-full">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img th:src="@{/images/SaloonLogo.png}" alt="Lio Saloon logo">
+                <h2>Lio Saloon</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard">📊 Dashboard</a></li>
+
+                <li><span class="sidebar-menu-label">Bookings</span></li>
+                <li>
+                    <a href="/admin/bookings" class="submenu-toggle">📋 All Bookings</a>
+                    <ul class="submenu">
+                        <li><a href="/admin/bookings/service">💇 Service Bookings</a></li>
+                        <li><a href="/admin/bookings/product">🛍️ Product Bookings</a></li>
+                    </ul>
+                </li>
+
+                <li><span class="sidebar-menu-label">Payments</span></li>
+                <li>
+                    <a href="/admin/payments" class="submenu-toggle payments-toggle">💳 All Payments</a>
+                    <ul class="submenu payments-submenu">
+                        <li>
+                            <a href="/admin/payments" class="submenu-toggle service-payments-toggle">🛠️ Service Payments</a>
+                            <ul class="submenu service-payments-submenu">
+                                <li><a href="/admin/payments/services/card">💳 Service Card</a></li>
+                                <li><a href="/admin/payments/services/bank">🏦 Service Bank</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="/admin/payments" class="submenu-toggle product-payments-toggle">🛍️ Product Payments</a>
+                            <ul class="submenu product-payments-submenu">
+                                <li><a href="/admin/payments/products/card">💳 Product Card</a></li>
+                                <li><a href="/admin/payments/products/bank">🏦 Product Bank</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li><span class="sidebar-menu-label">Products</span></li>
+                <li><a href="/admin/products" class="active">🧴 Manage Products</a></li>
+
+                <li><span class="sidebar-menu-label">Management</span></li>
+                <li><a href="/admin/users">👥 Manage Users</a></li>
+                <li><a href="/">🏠 Back to Home</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">
+                <div>
+                    <h1>🧴 Products</h1>
+                    <p class="muted">Manage your salon products here</p>
+                </div>
+                <button class="btn-add" type="button" id="openProductModal" onclick="document.getElementById('productModal').classList.add('open')">+ Add New Product</button>
+            </div>
+
+            <div class="modal-overlay" id="productModal" onclick="if (event.target === this) { this.classList.remove('open'); }">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h2>Add New Product</h2>
+                        <button class="modal-close" type="button" id="closeProductModal" onclick="document.getElementById('productModal').classList.remove('open')">✕</button>
+                    </div>
+                    <form method="post" action="/admin/products" th:object="${product}" enctype="multipart/form-data">
+                        <div class="modal-body">
+                            <div class="section-title">🖼️ Product Image</div>
+                            <label class="dropzone" for="imageFile">
+                                <strong>Drag and drop your product image here</strong>
+                                <div class="muted" style="margin-top:6px;">or click to select a file (JPG, PNG)</div>
+                                <input id="imageFile" name="imageFile" type="file" accept="image/*">
+                                <img class="dropzone-preview" id="imagePreview" alt="Preview">
+                            </label>
+                            <div class="form-group" style="margin-top:14px;">
+                                <label for="imageUrl">Image URL (optional)</label>
+                                <input id="imageUrl" type="url" th:field="*{imageUrl}" placeholder="https://example.com/image.jpg">
+                            </div>
+
+                            <div class="divider"></div>
+
+                            <div class="section-title">🧾 Basic Information</div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="name">Product Name</label>
+                                    <input id="name" type="text" th:field="*{name}" placeholder="Shampoo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="category">Category</label>
+                                    <input id="category" type="text" th:field="*{category}" placeholder="Hair Care">
+                                </div>
+                                <div class="form-group">
+                                    <label for="status">Status</label>
+                                    <select id="status" th:field="*{status}">
+                                        <option value="ACTIVE">Active</option>
+                                        <option value="INACTIVE">Inactive</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="section-title">📦 Stock & Pricing</div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="price">Price (LKR)</label>
+                                    <input id="price" type="number" step="0.01" min="0" th:field="*{price}" placeholder="1200" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="stock">Stock</label>
+                                    <input id="stock" type="number" min="0" th:field="*{stock}" placeholder="10" required>
+                                </div>
+                                <div class="form-group" style="grid-column: 1 / -1;">
+                                    <label for="description">Description</label>
+                                    <textarea id="description" th:field="*{description}" placeholder="Short description"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn-secondary" type="button" onclick="document.getElementById('productModal').classList.remove('open')">Cancel</button>
+                            <button class="btn-primary" type="submit">+ Add Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <table th:if="${!products.isEmpty()}">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Description</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="item : ${products}">
+                            <td>
+                                <img class="product-image" th:src="${item.imageUrl}" alt="Product image">
+                            </td>
+                            <td th:text="${item.id}">-</td>
+                            <td th:text="${item.name}">-</td>
+                            <td th:text="${item.category}">-</td>
+                            <td th:text="${item.price}">-</td>
+                            <td th:text="${item.description}">-</td>
+                            <td th:text="${item.stock}">-</td>
+                            <td><span class="status-pill" th:text="${item.status}">ACTIVE</span></td>
+                            <td>
+                                <form th:action="@{'/admin/products/' + ${item.id} + '/delete'}" method="post" style="display:inline;">
+                                    <button class="btn-delete" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="content-card" th:if="${products.isEmpty()}" style="box-shadow:none; border:1px dashed #e5e7eb;">
+                    <p class="muted">No products yet. Add your first product using the form above.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const initSubmenu = (toggleSelector, submenuSelector, openPaths) => {
+                const toggle = document.querySelector(toggleSelector);
+                const submenu = document.querySelector(submenuSelector);
+
+                if (!toggle || !submenu) {
+                    return;
+                }
+
+                const path = window.location.pathname;
+                const shouldOpen = openPaths.some((value) => path.includes(value));
+
+                if (shouldOpen) {
+                    toggle.classList.add("open");
+                    submenu.classList.add("open");
+                }
+
+                toggle.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    toggle.classList.toggle("open");
+                    submenu.classList.toggle("open");
+                });
+            };
+
+            initSubmenu(".submenu-toggle", ".submenu", ["/admin/bookings/service", "/admin/bookings/product"]);
+            initSubmenu(".payments-toggle", ".payments-submenu", [
+                "/admin/payments/services/card",
+                "/admin/payments/services/bank",
+                "/admin/payments/products/card",
+                "/admin/payments/products/bank"
+            ]);
+            initSubmenu(".service-payments-toggle", ".service-payments-submenu", [
+                "/admin/payments/services/card",
+                "/admin/payments/services/bank"
+            ]);
+            initSubmenu(".product-payments-toggle", ".product-payments-submenu", [
+                "/admin/payments/products/card",
+                "/admin/payments/products/bank"
+            ]);
+
+            const modal = document.getElementById("productModal");
+            const openBtn = document.getElementById("openProductModal");
+            const closeBtn = document.getElementById("closeProductModal");
+
+            if (modal && openBtn && closeBtn) {
+                openBtn.addEventListener("click", () => modal.classList.add("open"));
+                closeBtn.addEventListener("click", () => modal.classList.remove("open"));
+                modal.addEventListener("click", (event) => {
+                    if (event.target === modal) {
+                        modal.classList.remove("open");
+                    }
+                });
+            }
+
+            const imageInput = document.getElementById("imageFile");
+            const imagePreview = document.getElementById("imagePreview");
+
+            if (imageInput && imagePreview) {
+                imageInput.addEventListener("change", () => {
+                    const file = imageInput.files && imageInput.files[0];
+                    if (!file) {
+                        imagePreview.style.display = "none";
+                        imagePreview.src = "";
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        imagePreview.src = event.target.result;
+                        imagePreview.style.display = "block";
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

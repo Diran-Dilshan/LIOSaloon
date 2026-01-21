@@ -13,7 +13,7 @@
     <nav class="navbar">
         <div class="container">
             <div class="logo">
-                <i class="fas fa-scissors"></i>
+                <img th:src="@{/images/SaloonLogo.png}" alt="LIO Salon logo">
                 <span>LIO Salon</span>
             </div>
             <ul class="nav-links" id="navLinks">
@@ -24,6 +24,12 @@
                 <li><a href="#testimonials">Reviews</a></li>
                 <li><a th:href="@{/products}" class="active">Products</a></li>
                 <li><a href="#location">Contact</a></li>
+                <li class="nav-cart">
+                    <button class="cart-button" id="cartToggle" type="button" aria-label="Cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </li>
             </ul>
             <div class="hamburger" id="hamburger">
                 <span></span>
@@ -32,6 +38,20 @@
             </div>
         </div>
     </nav>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cartClose" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">Total: <span id="cartTotal">LKR 0.00</span></div>
+            <button class="cart-clear" id="cartClear" type="button">Clear Cart</button>
+            <button class="cart-checkout" id="cartCheckout" type="button">Proceed Payment</button>
+        </div>
+    </aside>
 
     <!-- Carousel Section -->
     <section class="carousel-section">
@@ -68,35 +88,35 @@
             <!-- Product Categories Grid -->
             <div class="categories-grid">
                 <div class="category-card">
-                    <div class="category-image" style="background: url('https://images.unsplash.com/photo-1596462502278-af407713571d?w=400') center/cover;"></div>
+                    <div class="category-image" th:style="'background: url(' + @{/images/skincare.png} + ') center/cover;'" ></div>
                     <div class="category-overlay">
                         <p>Skincare</p>
                     </div>
                 </div>
 
                 <div class="category-card">
-                    <div class="category-image" style="background: url('https://images.unsplash.com/photo-1564084876-42a3faa31c73?w=400') center/cover;"></div>
+                    <div class="category-image" th:style="'background: url(' + @{/images/haircare.jpg} + ') center/cover;'" ></div>
                     <div class="category-overlay">
                         <p>Hair Care</p>
                     </div>
                 </div>
 
                 <div class="category-card">
-                    <div class="category-image" style="background: url('https://images.unsplash.com/photo-1596462502278-af407713571d?w=400') center/cover;"></div>
+                    <div class="category-image" th:style="'background: url(' + @{/images/makeup.png} + ') center/cover;'" ></div>
                     <div class="category-overlay">
                         <p>Makeup</p>
                     </div>
                 </div>
 
                 <div class="category-card">
-                    <div class="category-image" style="background: url('https://images.unsplash.com/photo-1556233867008-a5e18e91f0a5?w=400') center/cover;"></div>
+                    <div class="category-image" th:style="'background: url(' + @{/images/serum.jpg} + ') center/cover;'" ></div>
                     <div class="category-overlay">
                         <p>Face Serums</p>
                     </div>
                 </div>
 
                 <div class="category-card">
-                    <div class="category-image" style="background: url('https://images.unsplash.com/photo-1571875285973-91c860e91b00?w=400') center/cover;"></div>
+                    <div class="category-image" th:style="'background: url(' + @{/images/beautykits.png} + ') center/cover;'" ></div>
                     <div class="category-overlay">
                         <p>Beauty Kits</p>
                     </div>
@@ -110,150 +130,149 @@
         <div class="container">
             <h2 class="section-title">Featured Products</h2>
             
-            <div class="products-grid">
-                <!-- Product Card 1 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1596462502278-af407713571d?w=300&h=300&fit=crop" alt="Luxury Lipstick">
-                        <div class="product-badge">NEW</div>
-                    </div>
-                    <div class="product-info">
-                        <h3>Luxury Lipstick Collection</h3>
-                        <p class="product-category">Makeup</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(128)</span>
+            <!-- SKINCARE CATEGORY -->
+            <div class="category-section">
+                <h3 class="category-section-title">
+                    <i class="fas fa-leaf"></i> Skincare
+                </h3>
+                <div class="products-grid">
+                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Skincare'] : T(java.util.Collections).emptyList()}">
+                        <div class="product-image">
+                            <img th:src="${item.imageUrl}" alt="Product image">
                         </div>
-                        <div class="product-footer">
-                            <span class="product-price">$24.99</span>
-                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        <div class="product-info">
+                            <h3 th:text="${item.name}">Product Name</h3>
+                            <p class="product-category"><strong>Category:</strong> <span th:text="${item.category}">Skincare</span></p>
+                            <p class="product-desc"><strong>Description:</strong> <span th:text="${item.description}">Product description</span></p>
+                            <div class="product-qty">
+                                <label>Qty</label>
+                                <input class="qty-input" type="number" min="1" value="1">
+                            </div>
+                            <div class="product-footer">
+                                <span class="product-price" th:text="'Price: LKR ' + ${item.price}">Price: LKR 0.00</span>
+                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                            <div class="cart-message" aria-live="polite"></div>
                         </div>
                     </div>
                 </div>
+                <p class="empty-state" th:if="${productsByCategory == null ? true : #lists.isEmpty(productsByCategory['Skincare'])}">Item unavailable.</p>
+            </div>
 
-                <!-- Product Card 2 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1564084876-42a3faa31c73?w=300&h=300&fit=crop" alt="Hair Care Oil">
-                        <div class="product-badge sale">SALE</div>
-                    </div>
-                    <div class="product-info">
-                        <h3>Premium Hair Care Oil</h3>
-                        <p class="product-category">Hair Care</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(95)</span>
+            <!-- HAIR CARE CATEGORY -->
+            <div class="category-section">
+                <h3 class="category-section-title">
+                    <i class="fas fa-spray-can"></i> Hair Care
+                </h3>
+                <div class="products-grid">
+                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Hair Care'] : T(java.util.Collections).emptyList()}">
+                        <div class="product-image">
+                            <img th:src="${item.imageUrl}" alt="Product image">
                         </div>
-                        <div class="product-footer">
-                            <span class="product-price"><s>$32.99</s> $19.99</span>
-                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        <div class="product-info">
+                            <h3 th:text="${item.name}">Product Name</h3>
+                            <p class="product-category"><strong>Category:</strong> <span th:text="${item.category}">Hair Care</span></p>
+                            <p class="product-desc"><strong>Description:</strong> <span th:text="${item.description}">Product description</span></p>
+                            <div class="product-qty">
+                                <label>Qty</label>
+                                <input class="qty-input" type="number" min="1" value="1">
+                            </div>
+                            <div class="product-footer">
+                                <span class="product-price" th:text="'Price: LKR ' + ${item.price}">Price: LKR 0.00</span>
+                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                            <div class="cart-message" aria-live="polite"></div>
                         </div>
                     </div>
                 </div>
+                <p class="empty-state" th:if="${productsByCategory == null ? true : #lists.isEmpty(productsByCategory['Hair Care'])}">Item unavailable.</p>
+            </div>
 
-                <!-- Product Card 3 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1631197307518-464ad64e63e1?w=300&h=300&fit=crop" alt="Face Serum">
-                        <div class="product-badge">NEW</div>
-                    </div>
-                    <div class="product-info">
-                        <h3>Hydrating Face Serum</h3>
-                        <p class="product-category">Skincare</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(156)</span>
+            <!-- MAKEUP CATEGORY -->
+            <div class="category-section">
+                <h3 class="category-section-title">
+                    <i class="fas fa-palette"></i> Makeup
+                </h3>
+                <div class="products-grid">
+                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Makeup'] : T(java.util.Collections).emptyList()}">
+                        <div class="product-image">
+                            <img th:src="${item.imageUrl}" alt="Product image">
                         </div>
-                        <div class="product-footer">
-                            <span class="product-price">$28.99</span>
-                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        <div class="product-info">
+                            <h3 th:text="${item.name}">Product Name</h3>
+                            <p class="product-category"><strong>Category:</strong> <span th:text="${item.category}">Makeup</span></p>
+                            <p class="product-desc"><strong>Description:</strong> <span th:text="${item.description}">Product description</span></p>
+                            <div class="product-qty">
+                                <label>Qty</label>
+                                <input class="qty-input" type="number" min="1" value="1">
+                            </div>
+                            <div class="product-footer">
+                                <span class="product-price" th:text="'Price: LKR ' + ${item.price}">Price: LKR 0.00</span>
+                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                            <div class="cart-message" aria-live="polite"></div>
                         </div>
                     </div>
                 </div>
+                <p class="empty-state" th:if="${productsByCategory == null ? true : #lists.isEmpty(productsByCategory['Makeup'])}">Item unavailable.</p>
+            </div>
 
-                <!-- Product Card 4 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1596462502278-af407713571d?w=300&h=300&fit=crop" alt="Eye Shadow Palette">
-                        <div class="product-badge">TRENDING</div>
-                    </div>
-                    <div class="product-info">
-                        <h3>Professional Eye Shadow Palette</h3>
-                        <p class="product-category">Makeup</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star-half-alt"></i>
-                            <span>(203)</span>
+            <!-- FACE SERUMS CATEGORY -->
+            <div class="category-section">
+                <h3 class="category-section-title">
+                    <i class="fas fa-droplet"></i> Face Serums
+                </h3>
+                <div class="products-grid">
+                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Face Serums'] : T(java.util.Collections).emptyList()}">
+                        <div class="product-image">
+                            <img th:src="${item.imageUrl}" alt="Product image">
                         </div>
-                        <div class="product-footer">
-                            <span class="product-price">$34.99</span>
-                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        <div class="product-info">
+                            <h3 th:text="${item.name}">Product Name</h3>
+                            <p class="product-category"><strong>Category:</strong> <span th:text="${item.category}">Face Serums</span></p>
+                            <p class="product-desc"><strong>Description:</strong> <span th:text="${item.description}">Product description</span></p>
+                            <div class="product-qty">
+                                <label>Qty</label>
+                                <input class="qty-input" type="number" min="1" value="1">
+                            </div>
+                            <div class="product-footer">
+                                <span class="product-price" th:text="'Price: LKR ' + ${item.price}">Price: LKR 0.00</span>
+                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                            <div class="cart-message" aria-live="polite"></div>
                         </div>
                     </div>
                 </div>
+                <p class="empty-state" th:if="${productsByCategory == null ? true : #lists.isEmpty(productsByCategory['Face Serums'])}">Item unavailable.</p>
+            </div>
 
-                <!-- Product Card 5 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1556233867008-a5e18e91f0a5?w=300&h=300&fit=crop" alt="Face Moisturizer">
-                        <div class="product-badge sale">SALE</div>
-                    </div>
-                    <div class="product-info">
-                        <h3>Luxury Face Moisturizer</h3>
-                        <p class="product-category">Skincare</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(178)</span>
+            <!-- BEAUTY KITS CATEGORY -->
+            <div class="category-section">
+                <h3 class="category-section-title">
+                    <i class="fas fa-gift"></i> Beauty Kits
+                </h3>
+                <div class="products-grid">
+                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Beauty Kits'] : T(java.util.Collections).emptyList()}">
+                        <div class="product-image">
+                            <img th:src="${item.imageUrl}" alt="Product image">
                         </div>
-                        <div class="product-footer">
-                            <span class="product-price"><s>$45.99</s> $29.99</span>
-                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product Card 6 -->
-                <div class="product-card">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1571875285973-91c860e91b00?w=300&h=300&fit=crop" alt="Beauty Kit">
-                        <div class="product-badge">NEW</div>
-                    </div>
-                    <div class="product-info">
-                        <h3>Complete Beauty Kit</h3>
-                        <p class="product-category">Beauty Kits</p>
-                        <div class="product-rating">
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <i class="fas fa-star"></i>
-                            <span>(241)</span>
-                        </div>
-                        <div class="product-footer">
-                            <span class="product-price">$59.99</span>
-                            <button class="btn-cart"><i class="fas fa-shopping-cart"></i></button>
+                        <div class="product-info">
+                            <h3 th:text="${item.name}">Product Name</h3>
+                            <p class="product-category"><strong>Category:</strong> <span th:text="${item.category}">Beauty Kits</span></p>
+                            <p class="product-desc"><strong>Description:</strong> <span th:text="${item.description}">Product description</span></p>
+                            <div class="product-qty">
+                                <label>Qty</label>
+                                <input class="qty-input" type="number" min="1" value="1">
+                            </div>
+                            <div class="product-footer">
+                                <span class="product-price" th:text="'Price: LKR ' + ${item.price}">Price: LKR 0.00</span>
+                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                            <div class="cart-message" aria-live="polite"></div>
                         </div>
                     </div>
                 </div>
+                <p class="empty-state" th:if="${productsByCategory == null ? true : #lists.isEmpty(productsByCategory['Beauty Kits'])}">Item unavailable.</p>
             </div>
         </div>
     </section>
@@ -335,18 +354,186 @@
             navLinks.classList.toggle('active');
         });
 
-        // Cart button functionality
+        const cartKey = 'lioSalonCart';
+        const cartPanel = document.getElementById('cartPanel');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartToggle = document.getElementById('cartToggle');
+        const cartClose = document.getElementById('cartClose');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const cartClear = document.getElementById('cartClear');
+        const cartCheckout = document.getElementById('cartCheckout');
+
+        let cart = [];
+
+        function loadCart() {
+            try {
+                const stored = localStorage.getItem(cartKey);
+                cart = stored ? JSON.parse(stored) : [];
+            } catch (e) {
+                cart = [];
+            }
+            renderCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem(cartKey, JSON.stringify(cart));
+            renderCart();
+        }
+
+        function openCart() {
+            cartPanel.classList.add('open');
+            cartOverlay.classList.add('open');
+            cartPanel.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeCart() {
+            cartPanel.classList.remove('open');
+            cartOverlay.classList.remove('open');
+            cartPanel.setAttribute('aria-hidden', 'true');
+        }
+
+        function formatPrice(value) {
+            return 'LKR ' + value.toFixed(2);
+        }
+
+        function renderCart() {
+            cartItems.innerHTML = '';
+            if (!cart.length) {
+                cartItems.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+                cartTotal.textContent = 'LKR 0.00';
+                cartCount.textContent = '0';
+                return;
+            }
+
+            let total = 0;
+            let count = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                count += item.qty;
+
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        ${item.description ? `<div class="cart-item-desc">${item.description}</div>` : ''}
+                        <div class="cart-item-meta">${formatPrice(item.price)} × ${item.qty}</div>
+                    </div>
+                    <button class="cart-remove" type="button" data-index="${index}">✕</button>
+                `;
+                cartItems.appendChild(row);
+            });
+
+            cartTotal.textContent = formatPrice(total);
+            cartCount.textContent = String(count);
+        }
+
+        function addToCart(data) {
+            const price = parseFloat(data.price || '0');
+            if (!data.name) {
+                return;
+            }
+            const qty = Math.max(1, parseInt(data.qty || '1', 10) || 1);
+            const existing = cart.find(item => item.name === data.name);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({
+                    name: data.name,
+                    price: price,
+                    image: data.image || '',
+                    description: data.description || '',
+                    qty: qty
+                });
+            }
+            saveCart();
+            openCart();
+        }
+
+        function showCardMessage(card, name, qty) {
+            if (!card) {
+                return;
+            }
+            let message = card.querySelector('.cart-message');
+            if (!message) {
+                message = document.createElement('div');
+                message.className = 'cart-message';
+                message.setAttribute('aria-live', 'polite');
+                card.appendChild(message);
+            }
+            const count = Math.max(1, parseInt(qty || '1', 10) || 1);
+            message.textContent = `${name} added to cart (${count}).`;
+            message.classList.add('show');
+            message.style.display = 'block';
+            message.style.opacity = '1';
+            message.style.transform = 'translateY(0)';
+            message.style.color = '#16a34a';
+            window.clearTimeout(message._timer);
+            message._timer = window.setTimeout(() => {
+                message.classList.remove('show');
+                message.style.opacity = '0';
+                message.style.transform = 'translateY(6px)';
+            }, 2000);
+        }
+
         document.querySelectorAll('.btn-cart').forEach(button => {
             button.addEventListener('click', function(e) {
                 e.preventDefault();
-                alert('Product added to cart!');
+                const card = button.closest('.product-card');
+                const qtyInput = card ? card.querySelector('.qty-input') : null;
+                const qtyValue = qtyInput ? qtyInput.value : '1';
+                addToCart({
+                    name: button.dataset.name,
+                    price: button.dataset.price,
+                    image: button.dataset.image,
+                    description: button.dataset.description,
+                    qty: qtyValue
+                });
+                showCardMessage(card, button.dataset.name, qtyValue);
+                if (qtyInput) {
+                    qtyInput.value = '1';
+                }
             });
+        });
+
+        cartToggle.addEventListener('click', openCart);
+        cartClose.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+        cartClear.addEventListener('click', function() {
+            cart = [];
+            saveCart();
+        });
+
+        cartCheckout.addEventListener('click', function() {
+            if (!cart.length) {
+                alert('Your cart is empty.');
+                return;
+            }
+            window.location.href = '/booking';
+        });
+
+        cartItems.addEventListener('click', function(event) {
+            const removeButton = event.target.closest('.cart-remove');
+            if (!removeButton) {
+                return;
+            }
+            const index = parseInt(removeButton.dataset.index, 10);
+            if (!Number.isNaN(index)) {
+                cart.splice(index, 1);
+                saveCart();
+            }
         });
 
         // Shop by category button
         document.querySelector('.shop-category-btn').addEventListener('click', function() {
             alert('Filter by category feature coming soon!');
         });
+
+        loadCart();
     </script>
 </body>
 </html>

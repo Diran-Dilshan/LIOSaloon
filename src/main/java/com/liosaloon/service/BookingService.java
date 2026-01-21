@@ -54,4 +54,13 @@ public class BookingService {
     public void deleteBooking(Long id) {
         bookingRepository.deleteById(id);
     }
+    
+    public void updateBookingStatus(Long id, String status) {
+        Optional<Booking> booking = bookingRepository.findById(id);
+        if (booking.isPresent()) {
+            Booking existingBooking = booking.get();
+            existingBooking.setStatus(status);
+            bookingRepository.save(existingBooking);
+        }
+    }
 }

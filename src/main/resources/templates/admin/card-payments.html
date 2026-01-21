@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Payments - Lio Saloon Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #2E2E2E;
+        }
+
+        .container-full {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #FF5C8A 0%, #E63E6D 100%);
+            padding: 30px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            padding: 0 20px 30px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-logo h2 {
+            color: white;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-logo img {
+            width: 64px;
+            height: auto;
+            border-radius: 12px;
+            background: white;
+            padding: 6px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: white;
+            padding-left: 25px;
+        }
+
+        .submenu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: none;
+        }
+
+        .submenu.open {
+            display: block;
+        }
+
+        .submenu a {
+            padding-left: 45px;
+            font-size: 14px;
+        }
+
+        .submenu a:hover,
+        .submenu a.active {
+            padding-left: 50px;
+        }
+
+        .submenu .submenu {
+            padding-left: 10px;
+        }
+
+        .submenu .submenu a {
+            padding-left: 65px;
+            font-size: 13px;
+        }
+
+        .submenu-toggle {
+            position: relative;
+        }
+
+        .submenu-toggle::after {
+            content: "▾";
+            float: right;
+            transition: transform 0.2s ease;
+            opacity: 0.8;
+        }
+
+        .submenu-toggle.open::after {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-menu-label {
+            padding: 15px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #2E2E2E;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #FF5C8A;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #FF5C8A;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2E2E2E;
+        }
+
+        .stat-card.total {
+            border-top-color: #8B5CF6;
+        }
+
+        .stat-card.total .stat-label {
+            color: #8B5CF6;
+        }
+
+        .stat-card.success {
+            border-top-color: #4CAF50;
+        }
+
+        .stat-card.success .stat-label {
+            color: #4CAF50;
+        }
+
+        .stat-card.pending {
+            border-top-color: #2E2E2E;
+        }
+
+        .stat-card.pending .stat-label {
+            color: #2E2E2E;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #2E2E2E;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: #FF5C8A;
+            box-shadow: 0 0 5px rgba(255, 92, 138, 0.3);
+        }
+
+        .btn-filter {
+            padding: 8px 20px;
+            background-color: #FF5C8A;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-filter:hover {
+            background-color: #E63E6D;
+        }
+
+        .payment-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #2E2E2E;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .payment-tab:hover {
+            border-color: #FF5C8A;
+        }
+
+        .payment-tab.active {
+            background-color: #FF5C8A;
+            color: white;
+            border-color: #FF5C8A;
+        }
+
+        .table-section {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #FF5C8A 0%, #E63E6D 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tbody tr:hover {
+            background-color: #FFF1F5;
+        }
+
+        .card-type {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: #FFE0E6;
+            color: #FF5C8A;
+        }
+
+        .amount {
+            color: #FF5C8A;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-completed {
+            background-color: #E8F5E9;
+            color: #388E3C;
+        }
+
+        .status-pending {
+            background-color: #FFF3E0;
+            color: #F57C00;
+        }
+
+        .status-failed {
+            background-color: #FFEBEE;
+            color: #C62828;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-view {
+            background-color: #8B5CF6;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background-color: #7c3aed;
+        }
+
+        .btn-refund {
+            background-color: #FF5C8A;
+            color: white;
+        }
+
+        .btn-refund:hover {
+            background-color: #E63E6D;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -250px;
+                transition: left 0.3s ease;
+                z-index: 1000;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-full">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img th:src="@{/images/SaloonLogo.png}" alt="Lio Saloon logo">
+                <h2>Lio Saloon</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard">📊 Dashboard</a></li>
+                
+                <li><span class="sidebar-menu-label">Bookings</span></li>
+                <li>
+                    <a href="/admin/bookings" class="submenu-toggle">📋 All Bookings</a>
+                    <ul class="submenu">
+                        <li><a href="/admin/bookings/service">💇 Service Bookings</a></li>
+                        <li><a href="/admin/bookings/product">🛍️ Product Bookings</a></li>
+                    </ul>
+                </li>
+                
+                <li><span class="sidebar-menu-label">Payments</span></li>
+                <li>
+                    <a href="/admin/payments" class="submenu-toggle payments-toggle">💳 All Payments</a>
+                    <ul class="submenu payments-submenu">
+                        <li>
+                            <a href="/admin/payments" class="submenu-toggle service-payments-toggle">🛠️ Service Payments</a>
+                            <ul class="submenu service-payments-submenu">
+                                <li><a href="/admin/payments/services/card" class="active">💳 Service Card</a></li>
+                                <li><a href="/admin/payments/services/bank">🏦 Service Bank</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="/admin/payments" class="submenu-toggle product-payments-toggle">🛍️ Product Payments</a>
+                            <ul class="submenu product-payments-submenu">
+                                <li><a href="/admin/payments/products/card">💳 Product Card</a></li>
+                                <li><a href="/admin/payments/products/bank">🏦 Product Bank</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li><span class="sidebar-menu-label">Products</span></li>
+                <li><a href="/admin/products">🧴 Manage Products</a></li>
+                
+                <li><span class="sidebar-menu-label">Management</span></li>
+                <li><a href="/admin/users">👥 Manage Users</a></li>
+                <li><a href="/">🏠 Back to Home</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <div>
+                    <h1>💳 Card Payments</h1>
+                    <p style="color: #666; margin-top: 5px;">Manage card transactions</p>
+                    <p style="color: #888; margin-top: 6px;" th:if="${paymentCategory != null}">
+                        Category: <strong th:text="${paymentCategory}">All</strong> | Method: <strong th:text="${paymentMethod}">Card</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-label">Total Card Payments</div>
+                    <div class="stat-value">Rs. 75,200</div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-label">Successful</div>
+                    <div class="stat-value">24</div>
+                </div>
+                <div class="stat-card pending">
+                    <div class="stat-label">Pending</div>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-card total">
+                    <div class="stat-label">Total Transactions</div>
+                    <div class="stat-value">28</div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label>Card Type:</label>
+                    <select>
+                        <option value="">All Cards</option>
+                        <option value="credit">Credit Card</option>
+                        <option value="debit">Debit Card</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Bank:</label>
+                    <select>
+                        <option value="">All Banks</option>
+                        <option value="habib">Habib Bank</option>
+                        <option value="ubl">UBL</option>
+                        <option value="mcb">MCB</option>
+                        <option value="bol">BOL</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Status:</label>
+                    <select>
+                        <option value="">All Status</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="failed">Failed</option>
+                    </select>
+                </div>
+                <button class="btn-filter">Filter</button>
+            </div>
+
+            <!-- Payment Tabs -->
+            <div class="payment-tabs">
+                <a href="/admin/payments" class="payment-tab">All Payments</a>
+                <a href="/admin/payments/card" class="payment-tab active">💰 Card Only</a>
+                <a href="/admin/payments/bank" class="payment-tab">🏦 Bank Only</a>
+            </div>
+
+            <!-- Card Payments Table -->
+            <div class="table-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer Name</th>
+                            <th>Card Type</th>
+                            <th>Card Number</th>
+                            <th>Bank</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#CP001</td>
+                            <td>Ahmed Hassan</td>
+                            <td><span class="card-type">Credit Card</span></td>
+                            <td>**** **** **** 2847</td>
+                            <td>HBL</td>
+                            <td><span class="amount">Rs. 5,500</span></td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td>2024-01-15</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="btn-small btn-view">View</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CP002</td>
+                            <td>Fatima Ali</td>
+                            <td><span class="card-type">Debit Card</span></td>
+                            <td>**** **** **** 5634</td>
+                            <td>UBL</td>
+                            <td><span class="amount">Rs. 3,200</span></td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td>2024-01-14</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="btn-small btn-view">View</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CP003</td>
+                            <td>Sara Khan</td>
+                            <td><span class="card-type">Credit Card</span></td>
+                            <td>**** **** **** 7821</td>
+                            <td>MCB</td>
+                            <td><span class="amount">Rs. 2,800</span></td>
+                            <td><span class="status-badge status-pending">Pending</span></td>
+                            <td>2024-01-13</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="btn-small btn-view">View</a>
+                                    <a href="#" class="btn-small btn-refund">Retry</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CP004</td>
+                            <td>Omar Ali</td>
+                            <td><span class="card-type">Debit Card</span></td>
+                            <td>**** **** **** 3456</td>
+                            <td>HBL</td>
+                            <td><span class="amount">Rs. 4,150</span></td>
+                            <td><span class="status-badge status-completed">Completed</span></td>
+                            <td>2024-01-12</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="btn-small btn-view">View</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#CP005</td>
+                            <td>Ayesha Malik</td>
+                            <td><span class="card-type">Credit Card</span></td>
+                            <td>**** **** **** 9087</td>
+                            <td>BOL</td>
+                            <td><span class="amount">Rs. 6,750</span></td>
+                            <td><span class="status-badge status-failed">Failed</span></td>
+                            <td>2024-01-11</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="btn-small btn-view">View</a>
+                                    <a href="#" class="btn-small btn-refund">Retry</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const initSubmenu = (toggleSelector, submenuSelector, openPaths) => {
+                const toggle = document.querySelector(toggleSelector);
+                const submenu = document.querySelector(submenuSelector);
+
+                if (!toggle || !submenu) {
+                    return;
+                }
+
+                const path = window.location.pathname;
+                const shouldOpen = openPaths.some((value) => path.includes(value));
+
+                if (shouldOpen) {
+                    toggle.classList.add("open");
+                    submenu.classList.add("open");
+                }
+
+                toggle.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    toggle.classList.toggle("open");
+                    submenu.classList.toggle("open");
+                });
+            };
+
+            initSubmenu(".submenu-toggle", ".submenu", ["/admin/bookings/service", "/admin/bookings/product"]);
+            initSubmenu(".payments-toggle", ".payments-submenu", [
+                "/admin/payments/services/card",
+                "/admin/payments/services/bank",
+                "/admin/payments/products/card",
+                "/admin/payments/products/bank"
+            ]);
+            initSubmenu(".service-payments-toggle", ".service-payments-submenu", [
+                "/admin/payments/services/card",
+                "/admin/payments/services/bank"
+            ]);
+            initSubmenu(".product-payments-toggle", ".product-payments-submenu", [
+                "/admin/payments/products/card",
+                "/admin/payments/products/bank"
+            ]);
+        });
+    </script>
+</body>
+</html>

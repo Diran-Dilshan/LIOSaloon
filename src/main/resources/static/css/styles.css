@@ -76,6 +76,14 @@ body {
     gap: 10px;
 }
 
+.logo img {
+    height: 2em;
+    width: fit-content;
+    display: block;
+    border-radius: 6px;
+}
+
+
 .nav-links {
     display: flex;
     list-style: none;

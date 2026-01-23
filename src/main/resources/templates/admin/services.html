@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Services - Lio Saloon Admin</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container-full {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #FF5C8A 0%, #FF3B7D 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left-color: white;
+            padding-left: 25px;
+        }
+
+        .sidebar-menu-label {
+            padding: 15px 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .submenu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: none;
+        }
+
+        .submenu.open {
+            display: block;
+        }
+
+        .submenu a {
+            padding-left: 45px;
+            font-size: 14px;
+        }
+
+        .submenu a:hover,
+        .submenu a.active {
+            padding-left: 50px;
+        }
+
+        .submenu-toggle {
+            position: relative;
+        }
+
+        .submenu-toggle::after {
+            content: "▾";
+            float: right;
+            transition: transform 0.2s ease;
+            opacity: 0.8;
+        }
+
+        .submenu-toggle.open::after {
+            transform: rotate(180deg);
+        }
+
+        .payments-submenu .submenu-toggle {
+            padding-left: 45px;
+            font-size: 14px;
+        }
+
+        .payments-submenu .submenu-toggle:hover,
+        .payments-submenu .submenu-toggle.open {
+            padding-left: 50px;
+        }
+
+        .payments-submenu .submenu a {
+            padding-left: 65px;
+            font-size: 13px;
+        }
+
+        .payments-submenu .submenu a:hover,
+        .payments-submenu .submenu a.active {
+            padding-left: 70px;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #2E2E2E;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+
+        .form-actions {
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: #FF5C8A;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-secondary {
+            background: #f4f4f4;
+            color: #333;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -250px;
+                transition: left 0.3s ease;
+                z-index: 1000;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-full">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img th:src="@{/images/SaloonLogo.png}" alt="Lio Saloon logo">
+                <h2>Lio Saloon</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard">📊 Dashboard</a></li>
+
+                <li><span class="sidebar-menu-label">Bookings</span></li>
+                <li>
+                    <a href="/admin/bookings" class="submenu-toggle">📋 All Bookings</a>
+                    <ul class="submenu">
+                        <li><a href="/admin/bookings/service">💇 Service Bookings</a></li>
+                        <li><a href="/admin/bookings/product">🛍️ Product Bookings</a></li>
+                    </ul>
+                </li>
+
+                <li><span class="sidebar-menu-label">Payments</span></li>
+                <li>
+                    <a href="/admin/payments" class="submenu-toggle payments-toggle">💳 All Payments</a>
+                    <ul class="submenu payments-submenu">
+                        <li>
+                            <a href="/admin/payments" class="submenu-toggle service-payments-toggle">🛠️ Service Payments</a>
+                            <ul class="submenu service-payments-submenu">
+                                <li><a href="/admin/payments/services/card">💳 Service Card</a></li>
+                                <li><a href="/admin/payments/services/bank">🏦 Service Bank</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="/admin/payments" class="submenu-toggle product-payments-toggle">🛍️ Product Payments</a>
+                            <ul class="submenu product-payments-submenu">
+                                <li><a href="/admin/payments/products/card">💳 Product Card</a></li>
+                                <li><a href="/admin/payments/products/bank">🏦 Product Bank</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+                <li><span class="sidebar-menu-label">Products</span></li>
+                <li><a href="/admin/products">🧴 Manage Products</a></li>
+
+                <li><span class="sidebar-menu-label">Services</span></li>
+                <li><a href="/admin/services" class="active">🛠️ Add Services</a></li>
+
+                <li><span class="sidebar-menu-label">Management</span></li>
+                <li><a href="/admin/users">👥 Manage Users</a></li>
+                <li><a href="/">🏠 Back to Home</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">
+                <div>
+                    <h1>🛠️ Add Services</h1>
+                    <p style="color: #666; margin-top: 6px;">Create and manage salon service offerings</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 10px;">Service Details</h3>
+                <p style="color: #666;">Use this form to add new services. (Save handling can be connected later.)</p>
+
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="serviceName">Service Name</label>
+                            <input id="serviceName" type="text" placeholder="Hair Cut">
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceCategory">Category</label>
+                            <select id="serviceCategory">
+                                <option>Hair</option>
+                                <option>Skincare</option>
+                                <option>Makeup</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceDuration">Duration (mins)</label>
+                            <input id="serviceDuration" type="number" min="15" placeholder="45">
+                        </div>
+                        <div class="form-group">
+                            <label for="servicePrice">Price (LKR)</label>
+                            <input id="servicePrice" type="number" min="0" placeholder="2500">
+                        </div>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="serviceDescription">Description</label>
+                            <textarea id="serviceDescription" rows="4" placeholder="Describe the service..."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-primary">Save Service</button>
+                        <button type="reset" class="btn-secondary">Clear</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const initSubmenu = (toggleSelector, submenuSelector, openPaths) => {
+                const toggle = document.querySelector(toggleSelector);
+                const submenu = document.querySelector(submenuSelector);
+
+                if (!toggle || !submenu) {
+                    return;
+                }
+
+                const path = window.location.pathname;
+                const shouldOpen = openPaths.some((value) => path.includes(value));
+
+                if (shouldOpen) {
+                    toggle.classList.add("open");
+                    submenu.classList.add("open");
+                }
+
+                toggle.addEventListener("click", (event) => {
+                    event.preventDefault();
+                    toggle.classList.toggle("open");
+                    submenu.classList.toggle("open");
+                });
+            };
+
+            initSubmenu(".submenu-toggle", ".submenu", ["/admin/bookings/service", "/admin/bookings/product"]);
+            initSubmenu(".payments-toggle", ".payments-submenu", [
+                "/admin/payments/services/card",
+                "/admin/payments/services/bank",
+                "/admin/payments/products/card",
+                "/admin/payments/products/bank"
+            ]);
+            initSubmenu(".service-payments-toggle", ".service-payments-submenu", [
+                "/admin/payments/services/card",
+                "/admin/payments/services/bank"
+            ]);
+            initSubmenu(".product-payments-toggle", ".product-payments-submenu", [
+                "/admin/payments/products/card",
+                "/admin/payments/products/bank"
+            ]);
+        });
+    </script>
+</body>
+</html>

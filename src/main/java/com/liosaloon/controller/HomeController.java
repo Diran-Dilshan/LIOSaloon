@@ -83,4 +83,9 @@ public class HomeController {
         return "products";
     }
 
+    @GetMapping("/shopping-cart")
+    public String shoppingCart() {
+        return "shopping-cart";
+    }
+
 }

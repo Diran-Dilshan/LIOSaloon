@@ -42,14 +42,17 @@
     <div class="cart-overlay" id="cartOverlay"></div>
     <aside class="cart-panel" id="cartPanel" aria-hidden="true">
         <div class="cart-header">
-            <h3>Your Cart</h3>
+            <h3>Cart (<span id="cartCountHeader">0</span>)</h3>
             <button class="cart-close" id="cartClose" type="button" aria-label="Close">✕</button>
         </div>
         <div class="cart-items" id="cartItems"></div>
         <div class="cart-footer">
-            <div class="cart-total">Total: <span id="cartTotal">LKR 0.00</span></div>
-            <button class="cart-clear" id="cartClear" type="button">Clear Cart</button>
-            <button class="cart-checkout" id="cartCheckout" type="button">Proceed Payment</button>
+            <div class="cart-subtotal">
+                <span>Subtotal:</span>
+                <strong id="cartTotal">LKR 0.00</strong>
+            </div>
+            <button class="cart-view" id="cartClear" type="button" onclick="window.location.href='/shopping-cart.html'">Shopping Cart</button>
+            <button class="cart-checkout" id="cartPayment" type="button">Payment Options</button>
         </div>
     </aside>
 
@@ -129,6 +132,7 @@
     <section class="featured-products">
         <div class="container">
             <h2 class="section-title">Featured Products</h2>
+            <p class="section-description"><strong class="featured-description-text">Discover our salon-curated collection of beauty essentials crafted to elevate every routine. From hydration-rich skincare and strengthening hair care to radiant makeup finishes and targeted serums, each product is selected by Lio Salon professionals for visible results and luxurious feel. Whether you’re refreshing your daily regimen or preparing for a special occasion, these picks deliver nourishment, shine, and confidence—so you can enjoy a premium salon experience from the comfort of home.</strong></p>
             
             <!-- SKINCARE CATEGORY -->
             <div class="category-section">
@@ -150,7 +154,7 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-price" th:text="'Price: LKR ' + ${item.price}">Price: LKR 0.00</span>
-                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}">Add to Cart</button>
                             </div>
                             <div class="cart-message" aria-live="polite"></div>
                         </div>
@@ -179,7 +183,7 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-price" th:text="'Price: LKR ' + ${item.price}">Price: LKR 0.00</span>
-                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}">Add to Cart</button>
                             </div>
                             <div class="cart-message" aria-live="polite"></div>
                         </div>
@@ -208,7 +212,7 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-price" th:text="'Price: LKR ' + ${item.price}">Price: LKR 0.00</span>
-                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}">Add to Cart</button>
                             </div>
                             <div class="cart-message" aria-live="polite"></div>
                         </div>
@@ -237,7 +241,7 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-price" th:text="'Price: LKR ' + ${item.price}">Price: LKR 0.00</span>
-                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}">Add to Cart</button>
                             </div>
                             <div class="cart-message" aria-live="polite"></div>
                         </div>
@@ -266,7 +270,7 @@
                             </div>
                             <div class="product-footer">
                                 <span class="product-price" th:text="'Price: LKR ' + ${item.price}">Price: LKR 0.00</span>
-                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}"><i class="fas fa-shopping-cart"></i></button>
+                                <button class="btn-cart" type="button" th:attr="data-name=${item.name},data-price=${item.price},data-image=${item.imageUrl},data-description=${item.description},data-category=${item.category}">Add to Cart</button>
                             </div>
                             <div class="cart-message" aria-live="polite"></div>
                         </div>
@@ -362,8 +366,9 @@
         const cartItems = document.getElementById('cartItems');
         const cartCount = document.getElementById('cartCount');
         const cartTotal = document.getElementById('cartTotal');
+        const cartCountHeader = document.getElementById('cartCountHeader');
         const cartClear = document.getElementById('cartClear');
-        const cartCheckout = document.getElementById('cartCheckout');
+        const cartPayment = document.getElementById('cartPayment');
 
         let cart = [];
 
@@ -404,6 +409,7 @@
                 cartItems.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
                 cartTotal.textContent = 'LKR 0.00';
                 cartCount.textContent = '0';
+                cartCountHeader.textContent = '0';
                 return;
             }
 
@@ -417,19 +423,24 @@
                 const row = document.createElement('div');
                 row.className = 'cart-item';
                 row.innerHTML = `
-                    <img src="${item.image}" alt="${item.name}">
+                    <button class="cart-remove" type="button" data-index="${index}" aria-label="Remove">✕</button>
+                    <div class="cart-item-thumb">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
                     <div class="cart-item-info">
                         <div class="cart-item-title">${item.name}</div>
-                        ${item.description ? `<div class="cart-item-desc">${item.description}</div>` : ''}
-                        <div class="cart-item-meta">${formatPrice(item.price)} × ${item.qty}</div>
+                        <div class="cart-item-row">
+                            <div class="cart-item-qty">Qty: ${item.qty}</div>
+                            <div class="cart-item-price">${formatPrice(item.price * item.qty)}</div>
+                        </div>
                     </div>
-                    <button class="cart-remove" type="button" data-index="${index}">✕</button>
                 `;
                 cartItems.appendChild(row);
             });
 
             cartTotal.textContent = formatPrice(total);
             cartCount.textContent = String(count);
+            cartCountHeader.textContent = String(count);
         }
 
         function addToCart(data) {
@@ -504,11 +515,10 @@
         cartClose.addEventListener('click', closeCart);
         cartOverlay.addEventListener('click', closeCart);
         cartClear.addEventListener('click', function() {
-            cart = [];
-            saveCart();
+            window.location.href = '/shopping-cart.html';
         });
 
-        cartCheckout.addEventListener('click', function() {
+        cartPayment.addEventListener('click', function() {
             if (!cart.length) {
                 alert('Your cart is empty.');
                 return;
@@ -518,13 +528,12 @@
 
         cartItems.addEventListener('click', function(event) {
             const removeButton = event.target.closest('.cart-remove');
-            if (!removeButton) {
-                return;
-            }
-            const index = parseInt(removeButton.dataset.index, 10);
-            if (!Number.isNaN(index)) {
-                cart.splice(index, 1);
-                saveCart();
+            if (removeButton) {
+                const index = parseInt(removeButton.dataset.index, 10);
+                if (!Number.isNaN(index)) {
+                    cart.splice(index, 1);
+                    saveCart();
+                }
             }
         });
 

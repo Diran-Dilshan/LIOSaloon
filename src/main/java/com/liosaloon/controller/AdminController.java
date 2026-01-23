@@ -146,6 +146,11 @@ public class AdminController {
         return "admin/products";
     }
 
+    @GetMapping("/services")
+    public String manageServices() {
+        return "admin/services";
+    }
+
     @PostMapping("/products")
     public String addProduct(@ModelAttribute Product product,
                              @RequestParam(value = "imageFile", required = false) MultipartFile imageFile) {

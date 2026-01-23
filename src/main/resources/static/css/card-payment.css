@@ -1,0 +1,196 @@
+body {
+    background: #f7f7f7;
+    color: #111827;
+}
+
+.card-payment-page {
+    padding: 20px 0 80px;
+}
+
+.payment-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    color: #ef4444;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 10px 0 20px;
+}
+
+.card-payment-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px;
+    align-items: start;
+}
+
+.payment-form {
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px 24px 18px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+.card-payment-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+.card-logos img {
+    height: 18px;
+    margin-left: 6px;
+}
+
+.card-form {
+    display: grid;
+    gap: 10px;
+}
+
+.card-form label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.card-form label span {
+    color: #ef4444;
+}
+
+.card-form input {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon .input-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.card-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pay-button {
+    margin-top: 10px;
+    width: 100%;
+    background: #f0f2f4;
+    color: #9ca3af;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    cursor: not-allowed;
+}
+
+.pay-button.enabled {
+    background: #7b7f86;
+    color: #fff;
+    cursor: pointer;
+}
+
+.payment-message {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    font-weight: 600;
+    display: none;
+}
+
+.payment-message.visible {
+    display: block;
+}
+
+.payment-message-outer {
+    margin-bottom: 18px;
+}
+.merchant-details {
+    margin: 18px 0 12px;
+    font-size: 0.9rem;
+    color: #111827;
+    line-height: 1.5;
+}
+
+.footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #6b7280;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 12px;
+}
+
+.footer-row .powered img {
+    height: 18px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.order-summary {
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px 20px;
+    border: 1px solid #e5e7eb;
+    font-size: 0.95rem;
+}
+
+.order-summary h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.order-summary p {
+    margin: 0 0 14px;
+    color: #6b7280;
+}
+
+.summary-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 12px 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .card-payment-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .card-form-row {
+        grid-template-columns: 1fr;
+    }
+}

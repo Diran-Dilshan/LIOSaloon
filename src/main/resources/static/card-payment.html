@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Payment - Lio Salon</title>
+    <link rel="stylesheet" href="/css/styles.css?v=3">
+    <link rel="stylesheet" href="/css/card-payment.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="/images/SaloonLogo.png" alt="LIO Salon logo">
+                <span>LIO Salon</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/booking">Book Now</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="card-payment-page">
+        <div class="payment-container">
+            <a class="back-link" href="/checkout.html">&#x2039; Back</a>
+
+            <div class="payment-message payment-message-outer" id="paymentMessage" role="status" aria-live="polite"></div>
+
+            <div class="card-payment-layout">
+                <section class="payment-form">
+                    <div class="card-payment-title">
+                        Credit or Debit card
+                        <span class="card-logos">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa">
+                        </span>
+                    </div>
+
+                    <form class="card-form">
+                        <label for="cardName">Cardholder name (exactly as shown on card) <span>*</span></label>
+                        <input id="cardName" type="text" placeholder="Name on card">
+
+                        <label for="cardNumber">Card number <span>*</span></label>
+                        <div class="input-with-icon">
+                            <input id="cardNumber" type="text" placeholder="1234 5678 9012 3456">
+                            <span class="input-icon">🔒</span>
+                        </div>
+
+                        <div class="card-form-row">
+                            <div>
+                                <label for="expiry">Expiry date <span>*</span></label>
+                                <input id="expiry" type="text" placeholder="MM / YY">
+                            </div>
+                            <div>
+                                <label for="cvv">Security code <span>*</span></label>
+                                <div class="input-with-icon">
+                                    <input id="cvv" type="password" placeholder="CVV">
+                                    <span class="input-icon">💳</span>
+                                </div>
+                            </div>
+                        </div>
+
+                            <button class="pay-button" id="payButton" type="button" disabled>🔒 Pay</button>
+                    </form>
+
+                    <div class="merchant-details">
+                        Lio Salon (Pvt) Ltd<br>
+                        123 Beauty Street, City
+                    </div>
+
+                    <div class="footer-row">
+                        <div>🌐 English (United States)</div>
+                        <div class="powered">Powered by <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard"></div>
+                    </div>
+                </section>
+
+                <aside class="order-summary">
+                    <h3>Order summary</h3>
+                    <p id="orderNote">Pay for your order via Credit Card</p>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row">
+                        <span>Total</span>
+                        <strong id="orderTotal">LKR 0.00</strong>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('hamburger').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+
+        const cartKey = 'lioSalonCart';
+        const orderTotal = document.getElementById('orderTotal');
+        const payButton = document.getElementById('payButton');
+        const paymentMessage = document.getElementById('paymentMessage');
+        const cardName = document.getElementById('cardName');
+        const cardNumber = document.getElementById('cardNumber');
+        const expiry = document.getElementById('expiry');
+        const cvv = document.getElementById('cvv');
+
+        function formatPrice(value) {
+            return 'LKR ' + value.toFixed(2);
+        }
+
+        function loadTotal() {
+            let cart = [];
+            try {
+                const stored = localStorage.getItem(cartKey);
+                cart = stored ? JSON.parse(stored) : [];
+            } catch (e) {
+                cart = [];
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            orderTotal.textContent = formatPrice(total);
+        }
+
+        function isFormComplete() {
+            return cardName.value.trim() && cardNumber.value.trim() && expiry.value.trim() && cvv.value.trim();
+        }
+
+        function updatePayState() {
+            const ready = isFormComplete();
+            payButton.disabled = !ready;
+            payButton.classList.toggle('enabled', ready);
+        }
+
+        function showPaymentMessage(message) {
+            paymentMessage.textContent = message;
+            paymentMessage.classList.add('visible');
+        }
+
+        [cardName, cardNumber, expiry, cvv].forEach((field) => {
+            field.addEventListener('input', updatePayState);
+        });
+
+        payButton.addEventListener('click', () => {
+            if (!isFormComplete()) {
+                return;
+            }
+            localStorage.removeItem(cartKey);
+            showPaymentMessage('Payment successful. Thank you!');
+            payButton.disabled = true;
+            payButton.classList.remove('enabled');
+        });
+
+        loadTotal();
+        updatePayState();
+    </script>
+</body>
+</html>

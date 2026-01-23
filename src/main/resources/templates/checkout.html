@@ -184,6 +184,7 @@
         const orderTotal = document.getElementById('orderTotal');
         const bankDetails = document.getElementById('bankDetails');
         const paymentRadios = document.querySelectorAll('input[name="payment"]');
+        const placeOrderBtn = document.querySelector('.place-order');
 
         function formatPrice(value) {
             return 'LKR ' + value.toFixed(2);
@@ -231,6 +232,15 @@
                     bankDetails.classList.remove('visible');
                 }
             });
+        });
+
+        placeOrderBtn.addEventListener('click', () => {
+            const selected = document.querySelector('input[name="payment"]:checked');
+            if (selected && selected.value === 'bank') {
+                window.location.href = '/bank-transfer.html';
+                return;
+            }
+            window.location.href = '/card-payment.html';
         });
 
         loadOrderSummary();

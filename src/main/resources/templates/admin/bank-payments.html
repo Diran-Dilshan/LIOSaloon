@@ -1,19 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bank Payments - Lio Saloon Admin</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f5f5f5;
+                        <li><a href="/admin/payments">🛠️ Service Payments</a></li>
+                        <li><a href="/admin/payments">🛍️ Product Payments</a></li>
             color: #2E2E2E;
         }
 
@@ -676,20 +664,7 @@
             };
 
             initSubmenu(".submenu-toggle", ".submenu", ["/admin/bookings/service", "/admin/bookings/product"]);
-            initSubmenu(".payments-toggle", ".payments-submenu", [
-                "/admin/payments/services/card",
-                "/admin/payments/services/bank",
-                "/admin/payments/products/card",
-                "/admin/payments/products/bank"
-            ]);
-            initSubmenu(".service-payments-toggle", ".service-payments-submenu", [
-                "/admin/payments/services/card",
-                "/admin/payments/services/bank"
-            ]);
-            initSubmenu(".product-payments-toggle", ".product-payments-submenu", [
-                "/admin/payments/products/card",
-                "/admin/payments/products/bank"
-            ]);
+            initSubmenu(".payments-toggle", ".payments-submenu", ["/admin/payments"]);
         });
     </script>
 </body>

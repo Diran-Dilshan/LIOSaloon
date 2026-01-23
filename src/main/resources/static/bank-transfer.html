@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Transfer - Lio Salon</title>
+    <link rel="stylesheet" href="/css/styles.css?v=3">
+    <link rel="stylesheet" href="/css/bank-transfer.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="/images/SaloonLogo.png" alt="LIO Salon logo">
+                <span>LIO Salon</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/booking">Book Now</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="bank-transfer-page">
+        <div class="container">
+            <div class="bank-transfer-breadcrumb">Home / <span>Checkout</span></div>
+            <h1 class="bank-transfer-title">Checkout</h1>
+            <p>Thank you. Your order has been received.</p>
+
+            <div class="bank-transfer-card">
+                <div class="order-summary">
+                    <div>
+                        <span>Order number:</span>
+                        <strong id="orderNumber">00000</strong>
+                    </div>
+                    <div>
+                        <span>Date:</span>
+                        <strong id="orderDate">January 23, 2026</strong>
+                    </div>
+                    <div>
+                        <span>Total:</span>
+                        <strong id="orderTotal">LKR 0.00</strong>
+                    </div>
+                    <div>
+                        <span>Payment method:</span>
+                        <strong>Direct bank transfer</strong>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Our bank details</h2>
+                <div class="bank-details">
+                    <strong>Lio Salon Pvt Ltd.</strong>
+                    <div class="bank-details-grid">
+                        <div>
+                            <span>Bank:</span>
+                            Commercial Bank - City office
+                        </div>
+                        <div>
+                            <span>Account number:</span>
+                            1000289938
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Order details</h2>
+                <div class="order-details" id="orderDetails"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About LIO Salon</h4>
+                    <p>Your ultimate destination for beauty, wellness, and self-care services.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/booking">Book Now</a></li>
+                        <li><a href="/products">Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📍 123 Beauty Street, City</p>
+                    <p>📞 +1 (555) 123-4567</p>
+                    <p>✉️ info@liosaloon.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LIO Salon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('hamburger').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+
+        const cartKey = 'lioSalonCart';
+        const orderDetails = document.getElementById('orderDetails');
+        const orderTotal = document.getElementById('orderTotal');
+        const orderDate = document.getElementById('orderDate');
+        const orderNumber = document.getElementById('orderNumber');
+
+        function formatPrice(value) {
+            return 'LKR ' + value.toFixed(2);
+        }
+
+        function loadOrder() {
+            let cart = [];
+            try {
+                const stored = localStorage.getItem(cartKey);
+                cart = stored ? JSON.parse(stored) : [];
+            } catch (e) {
+                cart = [];
+            }
+
+            const today = new Date();
+            orderDate.textContent = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            orderNumber.textContent = String(Math.floor(Math.random() * 90000) + 10000);
+
+            orderDetails.innerHTML = '';
+            if (!cart.length) {
+                orderDetails.innerHTML = '<div class="order-details-row"><span>Product</span><strong>LKR 0.00</strong></div>';
+                orderTotal.textContent = 'LKR 0.00';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                const row = document.createElement('div');
+                row.className = 'order-details-row';
+                row.innerHTML = `
+                    <span>${item.name} × ${item.qty}</span>
+                    <strong>${formatPrice(itemTotal)}</strong>
+                `;
+                orderDetails.appendChild(row);
+            });
+
+            orderDetails.insertAdjacentHTML('beforeend', `
+                <div class="order-details-row"><span>Subtotal</span><strong>${formatPrice(total)}</strong></div>
+                <div class="order-details-row"><span>Shipping</span><strong>Store Pickup</strong></div>
+                <div class="order-details-row"><span>Payment method</span><strong>Direct bank transfer</strong></div>
+                <div class="order-details-row"><span>Total</span><strong>${formatPrice(total)}</strong></div>
+            `);
+
+            orderTotal.textContent = formatPrice(total);
+        }
+
+        loadOrder();
+    </script>
+</body>
+</html>

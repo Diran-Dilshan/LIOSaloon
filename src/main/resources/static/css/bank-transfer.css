@@ -1,0 +1,105 @@
+body {
+    background: #f7f7f7;
+}
+
+.bank-transfer-page {
+    padding: 30px 0 80px;
+}
+
+.bank-transfer-breadcrumb {
+    color: #6b7280;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+}
+
+.bank-transfer-breadcrumb span {
+    color: #111827;
+    font-weight: 600;
+}
+
+.bank-transfer-title {
+    font-size: 2.2rem;
+    margin: 6px 0 20px;
+    color: #111827;
+}
+
+.bank-transfer-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px 26px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.order-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 16px 0 24px;
+    font-size: 0.95rem;
+}
+
+.order-summary strong {
+    display: block;
+    margin-top: 6px;
+}
+
+.section-title {
+    font-size: 1.2rem;
+    margin: 18px 0 12px;
+}
+
+.bank-details {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.bank-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    font-size: 0.95rem;
+}
+
+.bank-details-grid span {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.order-details {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 16px;
+}
+
+.order-details-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 0.95rem;
+}
+
+.order-details-row strong {
+    font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+    .order-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bank-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .order-summary {
+        grid-template-columns: 1fr;
+    }
+}

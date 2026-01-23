@@ -249,20 +249,8 @@
                 <li>
                     <a href="/admin/payments" class="submenu-toggle payments-toggle">💳 All Payments</a>
                     <ul class="submenu payments-submenu">
-                        <li>
-                            <a href="/admin/payments" class="submenu-toggle service-payments-toggle">🛠️ Service Payments</a>
-                            <ul class="submenu service-payments-submenu">
-                                <li><a href="/admin/payments/services/card">💳 Service Card</a></li>
-                                <li><a href="/admin/payments/services/bank">🏦 Service Bank</a></li>
-                            </ul>
-                        </li>
-                        <li>
-                            <a href="/admin/payments" class="submenu-toggle product-payments-toggle">🛍️ Product Payments</a>
-                            <ul class="submenu product-payments-submenu">
-                                <li><a href="/admin/payments/products/card">💳 Product Card</a></li>
-                                <li><a href="/admin/payments/products/bank">🏦 Product Bank</a></li>
-                            </ul>
-                        </li>
+                        <li><a href="/admin/payments">🛠️ Service Payments</a></li>
+                        <li><a href="/admin/payments">🛍️ Product Payments</a></li>
                     </ul>
                 </li>
 
@@ -353,20 +341,7 @@
             };
 
             initSubmenu(".submenu-toggle", ".submenu", ["/admin/bookings/service", "/admin/bookings/product"]);
-            initSubmenu(".payments-toggle", ".payments-submenu", [
-                "/admin/payments/services/card",
-                "/admin/payments/services/bank",
-                "/admin/payments/products/card",
-                "/admin/payments/products/bank"
-            ]);
-            initSubmenu(".service-payments-toggle", ".service-payments-submenu", [
-                "/admin/payments/services/card",
-                "/admin/payments/services/bank"
-            ]);
-            initSubmenu(".product-payments-toggle", ".product-payments-submenu", [
-                "/admin/payments/products/card",
-                "/admin/payments/products/bank"
-            ]);
+            initSubmenu(".payments-toggle", ".payments-submenu", ["/admin/payments"]);
         });
     </script>
 </body>

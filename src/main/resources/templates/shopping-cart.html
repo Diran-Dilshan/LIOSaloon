@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart - Lio Salon</title>
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
-    <link rel="stylesheet" th:href="@{/css/shopping-cart.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css(v=3)}">
+    <link rel="stylesheet" th:href="@{/css/shopping-cart.css(v=3)}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
@@ -42,6 +42,7 @@
     <main class="cart-page">
         <div class="container">
             <h1 class="cart-title">Shopping Cart</h1>
+            <div class="cart-update-message" id="cartUpdateMessage" role="status" aria-live="polite"></div>
             <div class="cart-layout">
                 <section class="cart-table">
                     <div class="cart-table-header">
@@ -140,42 +141,95 @@
         const cartSubtotal = document.getElementById('cartSubtotal');
         const cartTotal = document.getElementById('cartTotal');
         const emptyCartBtn = document.getElementById('emptyCartBtn');
+        const updateCartBtn = document.getElementById('updateCartBtn');
         const checkoutBtn = document.getElementById('checkoutBtn');
+        const cartUpdateMessage = document.getElementById('cartUpdateMessage');
 
-        let cart = [];
+        let cartSaved = [];
+        let cartDraft = [];
+        let cartDirty = false;
+        let messageTimeout;
 
         function formatPrice(value) {
             return 'LKR ' + value.toFixed(2);
         }
 
+        function cloneCart(items) {
+            return JSON.parse(JSON.stringify(items));
+        }
+
         function loadCart() {
             try {
                 const stored = localStorage.getItem(cartKey);
-                cart = stored ? JSON.parse(stored) : [];
+                cartSaved = stored ? JSON.parse(stored) : [];
             } catch (e) {
-                cart = [];
+                cartSaved = [];
             }
+            cartDraft = cloneCart(cartSaved);
             renderCart();
+            setUpdateState(false);
+            if (sessionStorage.getItem('cartUpdated') === 'true') {
+                sessionStorage.removeItem('cartUpdated');
+                showUpdateMessage('Cart updated.');
+            }
         }
 
         function saveCart() {
-            localStorage.setItem(cartKey, JSON.stringify(cart));
-            renderCart();
+            localStorage.setItem(cartKey, JSON.stringify(cartSaved));
+        }
+
+        function setUpdateState(isDirty) {
+            cartDirty = isDirty;
+            if (!updateCartBtn) {
+                return;
+            }
+            updateCartBtn.disabled = !isDirty;
+            updateCartBtn.classList.toggle('btn-disabled', !isDirty);
+            updateCartBtn.classList.toggle('btn-outline', isDirty);
+            if (isDirty) {
+                hideUpdateMessage();
+            }
+        }
+
+        function showUpdateMessage(message) {
+            if (!cartUpdateMessage) {
+                return;
+            }
+            cartUpdateMessage.textContent = message;
+            cartUpdateMessage.classList.add('visible');
+            clearTimeout(messageTimeout);
+            messageTimeout = setTimeout(() => {
+                cartUpdateMessage.classList.remove('visible');
+            }, 2500);
+        }
+
+        function hideUpdateMessage() {
+            if (!cartUpdateMessage) {
+                return;
+            }
+            cartUpdateMessage.classList.remove('visible');
+            cartUpdateMessage.textContent = '';
+            clearTimeout(messageTimeout);
         }
 
         function renderCart() {
             cartTableBody.innerHTML = '';
-            if (!cart.length) {
+            if (!cartDraft.length) {
                 cartTableBody.innerHTML = '<div class="cart-empty">Your cart is empty.</div>';
-                cartSubtotal.textContent = 'LKR 0.00';
-                cartTotal.textContent = 'LKR 0.00';
+                if (!cartSaved.length) {
+                    cartSubtotal.textContent = 'LKR 0.00';
+                    cartTotal.textContent = 'LKR 0.00';
+                    setUpdateState(false);
+                } else {
+                    const savedTotal = cartSaved.reduce((sum, item) => sum + item.price * item.qty, 0);
+                    cartSubtotal.textContent = formatPrice(savedTotal);
+                    cartTotal.textContent = formatPrice(savedTotal);
+                }
                 return;
             }
 
-            let total = 0;
-            cart.forEach((item, index) => {
+            cartDraft.forEach((item, index) => {
                 const itemSubtotal = item.price * item.qty;
-                total += itemSubtotal;
 
                 const row = document.createElement('div');
                 row.className = 'cart-row';
@@ -199,8 +253,9 @@
                 cartTableBody.appendChild(row);
             });
 
-            cartSubtotal.textContent = formatPrice(total);
-            cartTotal.textContent = formatPrice(total);
+            const savedTotal = cartSaved.reduce((sum, item) => sum + item.price * item.qty, 0);
+            cartSubtotal.textContent = formatPrice(savedTotal);
+            cartTotal.textContent = formatPrice(savedTotal);
         }
 
         cartTableBody.addEventListener('click', function(event) {
@@ -209,39 +264,54 @@
 
             if (qtyButton) {
                 const index = parseInt(qtyButton.dataset.index, 10);
-                if (!Number.isNaN(index) && cart[index]) {
+                if (!Number.isNaN(index) && cartDraft[index]) {
                     if (qtyButton.dataset.action === 'increase') {
-                        cart[index].qty += 1;
+                        cartDraft[index].qty += 1;
                     } else {
-                        cart[index].qty -= 1;
-                        if (cart[index].qty <= 0) {
-                            cart.splice(index, 1);
+                        cartDraft[index].qty -= 1;
+                        if (cartDraft[index].qty <= 0) {
+                            cartDraft.splice(index, 1);
                         }
                     }
-                    saveCart();
+                    renderCart();
+                    setUpdateState(true);
                 }
             }
 
             if (removeButton) {
                 const index = parseInt(removeButton.dataset.index, 10);
                 if (!Number.isNaN(index)) {
-                    cart.splice(index, 1);
-                    saveCart();
+                    cartDraft.splice(index, 1);
+                    renderCart();
+                    setUpdateState(true);
                 }
             }
         });
 
         emptyCartBtn.addEventListener('click', function() {
-            cart = [];
+            cartDraft = [];
+            renderCart();
+            setUpdateState(true);
+        });
+
+        updateCartBtn.addEventListener('click', function() {
+            if (!cartDirty) {
+                return;
+            }
+            cartSaved = cloneCart(cartDraft);
             saveCart();
+            setUpdateState(false);
+            renderCart();
+            sessionStorage.setItem('cartUpdated', 'true');
+            window.location.reload();
         });
 
         checkoutBtn.addEventListener('click', function() {
-            if (!cart.length) {
+            if (!cartSaved.length) {
                 alert('Your cart is empty.');
                 return;
             }
-            window.location.href = '/booking';
+            window.location.href = '/checkout.html';
         });
 
         loadCart();

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Lio Salon</title>
+    <link rel="stylesheet" href="/css/styles.css?v=3">
+    <link rel="stylesheet" href="/css/checkout.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="/images/SaloonLogo.png" alt="LIO Salon logo">
+                <span>LIO Salon</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Home</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/booking">Book Now</a></li>
+                <li><a href="/products">Products</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="checkout-page">
+        <div class="container">
+            <div class="checkout-breadcrumb">Home / <span>Checkout</span></div>
+            <h1 class="checkout-title">Checkout</h1>
+
+            <div class="checkout-layout">
+                <section class="checkout-form">
+                    <h2>Billing Details</h2>
+                    <form>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="firstName">First name <span>*</span></label>
+                                <input id="firstName" type="text" placeholder="First name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last name <span>*</span></label>
+                                <input id="lastName" type="text" placeholder="Last name" required>
+                            </div>
+                            <div class="form-group full">
+                                <label for="company">Company name (optional)</label>
+                                <input id="company" type="text" placeholder="Company name">
+                            </div>
+                            <div class="form-group full">
+                                <label for="country">Country / Region <span>*</span></label>
+                                <select id="country" required>
+                                    <option value="Sri Lanka">Sri Lanka</option>
+                                </select>
+                            </div>
+                            <div class="form-group full">
+                                <label for="address">Street address <span>*</span></label>
+                                <input id="address" type="text" placeholder="House number and street name" required>
+                            </div>
+                            <div class="form-group full">
+                                <input id="address2" type="text" placeholder="Apartment, suite, unit, etc. (optional)">
+                            </div>
+                            <div class="form-group">
+                                <label for="city">Town / City <span>*</span></label>
+                                <input id="city" type="text" placeholder="City" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="postcode">Postcode / ZIP <span>*</span></label>
+                                <input id="postcode" type="text" placeholder="Postcode" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone <span>*</span></label>
+                                <input id="phone" type="tel" placeholder="Phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email address <span>*</span></label>
+                                <input id="email" type="email" placeholder="Email" required>
+                            </div>
+                            <div class="form-group full">
+                                <label for="notes">Order notes (optional)</label>
+                                <textarea id="notes" placeholder="Notes about your order, e.g. special notes for delivery."></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <aside class="checkout-summary">
+                    <h2>Your Order</h2>
+                    <div class="order-header">
+                        <span>Product</span>
+                        <span>Subtotal</span>
+                    </div>
+                    <div id="orderItems"></div>
+                    <div class="order-row">
+                        <span>Subtotal</span>
+                        <strong id="orderSubtotal">LKR 0.00</strong>
+                    </div>
+                    <div class="order-row">
+                        <span>Shipping</span>
+                        <span>Store Pickup</span>
+                    </div>
+                    <div class="order-row total">
+                        <span>Total</span>
+                        <strong id="orderTotal">LKR 0.00</strong>
+                    </div>
+
+                    <div class="payment-methods">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="card" checked>
+                            <span>Credit Card</span>
+                            <span class="payment-logos">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="MasterCard" width="28">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" width="42">
+                            </span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="bank">
+                            <span>Direct bank transfer</span>
+                        </label>
+                        <div class="bank-details" id="bankDetails">
+                            Make your payment directly into our bank account. Please use your Order ID as the payment reference.
+                            Your order will not be shipped until the funds have cleared in our account.
+                        </div>
+                    </div>
+
+                    <p class="privacy-note">
+                        Your personal data will be used to process your order, support your experience throughout this website,
+                        and for other purposes described in our privacy policy.
+                    </p>
+                    <button class="place-order" type="button">Place Order</button>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About LIO Salon</h4>
+                    <p>Your ultimate destination for beauty, wellness, and self-care services.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/booking">Book Now</a></li>
+                        <li><a href="/products">Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📍 123 Beauty Street, City</p>
+                    <p>📞 +1 (555) 123-4567</p>
+                    <p>✉️ info@liosaloon.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 LIO Salon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('hamburger').addEventListener('click', function() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        });
+
+        const cartKey = 'lioSalonCart';
+        const orderItems = document.getElementById('orderItems');
+        const orderSubtotal = document.getElementById('orderSubtotal');
+        const orderTotal = document.getElementById('orderTotal');
+        const bankDetails = document.getElementById('bankDetails');
+        const paymentRadios = document.querySelectorAll('input[name="payment"]');
+
+        function formatPrice(value) {
+            return 'LKR ' + value.toFixed(2);
+        }
+
+        function loadOrderSummary() {
+            let cart = [];
+            try {
+                const stored = localStorage.getItem(cartKey);
+                cart = stored ? JSON.parse(stored) : [];
+            } catch (e) {
+                cart = [];
+            }
+
+            orderItems.innerHTML = '';
+            if (!cart.length) {
+                orderItems.innerHTML = '<div class="order-item"><span class="order-item-name">Your cart is empty.</span><span class="order-item-price">LKR 0.00</span></div>';
+                orderSubtotal.textContent = 'LKR 0.00';
+                orderTotal.textContent = 'LKR 0.00';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                const row = document.createElement('div');
+                row.className = 'order-item';
+                row.innerHTML = `
+                    <span class="order-item-name">${item.name} × ${item.qty}</span>
+                    <span class="order-item-price">${formatPrice(itemTotal)}</span>
+                `;
+                orderItems.appendChild(row);
+            });
+
+            orderSubtotal.textContent = formatPrice(total);
+            orderTotal.textContent = formatPrice(total);
+        }
+
+        paymentRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (radio.value === 'bank') {
+                    bankDetails.classList.add('visible');
+                } else {
+                    bankDetails.classList.remove('visible');
+                }
+            });
+        });
+
+        loadOrderSummary();
+    </script>
+</body>
+</html>

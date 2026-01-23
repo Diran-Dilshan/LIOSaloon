@@ -52,7 +52,7 @@
                 <strong id="cartTotal">LKR 0.00</strong>
             </div>
             <button class="cart-view" id="cartClear" type="button" onclick="window.location.href='/shopping-cart.html'">Shopping Cart</button>
-            <button class="cart-checkout" id="cartPayment" type="button">Payment Options</button>
+            <button class="cart-checkout" id="cartPayment" type="button">Checkout</button>
         </div>
     </aside>
 
@@ -523,7 +523,7 @@
                 alert('Your cart is empty.');
                 return;
             }
-            window.location.href = '/booking';
+            window.location.href = '/checkout.html';
         });
 
         cartItems.addEventListener('click', function(event) {

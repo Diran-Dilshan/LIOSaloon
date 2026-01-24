@@ -90,40 +90,40 @@
 
             <!-- Product Categories Grid -->
             <div class="categories-grid">
-                <div class="category-card">
+                <a class="category-card" href="#category-skincare">
                     <div class="category-image" th:style="'background: url(' + @{/images/skincare.png} + ') center/cover;'" ></div>
                     <div class="category-overlay">
                         <p>Skincare</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="category-card">
+                <a class="category-card" href="#category-hair-care">
                     <div class="category-image" th:style="'background: url(' + @{/images/haircare.jpg} + ') center/cover;'" ></div>
                     <div class="category-overlay">
                         <p>Hair Care</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="category-card">
+                <a class="category-card" href="#category-makeup">
                     <div class="category-image" th:style="'background: url(' + @{/images/makeup.png} + ') center/cover;'" ></div>
                     <div class="category-overlay">
                         <p>Makeup</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="category-card">
+                <a class="category-card" href="#category-face-serums">
                     <div class="category-image" th:style="'background: url(' + @{/images/serum.jpg} + ') center/cover;'" ></div>
                     <div class="category-overlay">
                         <p>Face Serums</p>
                     </div>
-                </div>
+                </a>
 
-                <div class="category-card">
+                <a class="category-card" href="#category-beauty-kits">
                     <div class="category-image" th:style="'background: url(' + @{/images/beautykits.png} + ') center/cover;'" ></div>
                     <div class="category-overlay">
                         <p>Beauty Kits</p>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
     </section>
@@ -135,14 +135,18 @@
             <p class="section-description"><strong class="featured-description-text">Discover our salon-curated collection of beauty essentials crafted to elevate every routine. From hydration-rich skincare and strengthening hair care to radiant makeup finishes and targeted serums, each product is selected by Lio Salon professionals for visible results and luxurious feel. Whether you’re refreshing your daily regimen or preparing for a special occasion, these picks deliver nourishment, shine, and confidence—so you can enjoy a premium salon experience from the comfort of home.</strong></p>
             
             <!-- SKINCARE CATEGORY -->
-            <div class="category-section">
+            <div class="category-section" id="category-skincare">
                 <h3 class="category-section-title">
                     <i class="fas fa-leaf"></i> Skincare
                 </h3>
                 <div class="products-grid">
-                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Skincare'] : T(java.util.Collections).emptyList()}">
+                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Skincare'] : T(java.util.Collections).emptyList()}"
+                         th:classappend="${item.stock != null and item.stock > 0} ? ' in-stock' : ' out-of-stock'">
                         <div class="product-image">
                             <img th:src="${item.imageUrl}" alt="Product image">
+                            <span class="stock-badge"
+                                  th:classappend="${item.stock != null and item.stock > 0} ? ' in-stock' : ' out-of-stock'"
+                                  th:text="${item.stock != null and item.stock > 0} ? 'Available' : 'Out of Stock'">Available</span>
                         </div>
                         <div class="product-info">
                             <h3 th:text="${item.name}">Product Name</h3>
@@ -164,14 +168,18 @@
             </div>
 
             <!-- HAIR CARE CATEGORY -->
-            <div class="category-section">
+            <div class="category-section" id="category-hair-care">
                 <h3 class="category-section-title">
                     <i class="fas fa-spray-can"></i> Hair Care
                 </h3>
                 <div class="products-grid">
-                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Hair Care'] : T(java.util.Collections).emptyList()}">
+                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Hair Care'] : T(java.util.Collections).emptyList()}"
+                         th:classappend="${item.stock != null and item.stock > 0} ? ' in-stock' : ' out-of-stock'">
                         <div class="product-image">
                             <img th:src="${item.imageUrl}" alt="Product image">
+                            <span class="stock-badge"
+                                  th:classappend="${item.stock != null and item.stock > 0} ? ' in-stock' : ' out-of-stock'"
+                                  th:text="${item.stock != null and item.stock > 0} ? 'Available' : 'Out of Stock'">Available</span>
                         </div>
                         <div class="product-info">
                             <h3 th:text="${item.name}">Product Name</h3>
@@ -193,14 +201,18 @@
             </div>
 
             <!-- MAKEUP CATEGORY -->
-            <div class="category-section">
+            <div class="category-section" id="category-makeup">
                 <h3 class="category-section-title">
                     <i class="fas fa-palette"></i> Makeup
                 </h3>
                 <div class="products-grid">
-                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Makeup'] : T(java.util.Collections).emptyList()}">
+                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Makeup'] : T(java.util.Collections).emptyList()}"
+                         th:classappend="${item.stock != null and item.stock > 0} ? ' in-stock' : ' out-of-stock'">
                         <div class="product-image">
                             <img th:src="${item.imageUrl}" alt="Product image">
+                            <span class="stock-badge"
+                                  th:classappend="${item.stock != null and item.stock > 0} ? ' in-stock' : ' out-of-stock'"
+                                  th:text="${item.stock != null and item.stock > 0} ? 'Available' : 'Out of Stock'">Available</span>
                         </div>
                         <div class="product-info">
                             <h3 th:text="${item.name}">Product Name</h3>
@@ -222,14 +234,18 @@
             </div>
 
             <!-- FACE SERUMS CATEGORY -->
-            <div class="category-section">
+            <div class="category-section" id="category-face-serums">
                 <h3 class="category-section-title">
                     <i class="fas fa-droplet"></i> Face Serums
                 </h3>
                 <div class="products-grid">
-                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Face Serums'] : T(java.util.Collections).emptyList()}">
+                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Face Serums'] : T(java.util.Collections).emptyList()}"
+                         th:classappend="${item.stock != null and item.stock > 0} ? ' in-stock' : ' out-of-stock'">
                         <div class="product-image">
                             <img th:src="${item.imageUrl}" alt="Product image">
+                            <span class="stock-badge"
+                                  th:classappend="${item.stock != null and item.stock > 0} ? ' in-stock' : ' out-of-stock'"
+                                  th:text="${item.stock != null and item.stock > 0} ? 'Available' : 'Out of Stock'">Available</span>
                         </div>
                         <div class="product-info">
                             <h3 th:text="${item.name}">Product Name</h3>
@@ -251,14 +267,18 @@
             </div>
 
             <!-- BEAUTY KITS CATEGORY -->
-            <div class="category-section">
+            <div class="category-section" id="category-beauty-kits">
                 <h3 class="category-section-title">
                     <i class="fas fa-gift"></i> Beauty Kits
                 </h3>
                 <div class="products-grid">
-                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Beauty Kits'] : T(java.util.Collections).emptyList()}">
+                    <div class="product-card" th:each="item : ${productsByCategory != null ? productsByCategory['Beauty Kits'] : T(java.util.Collections).emptyList()}"
+                         th:classappend="${item.stock != null and item.stock > 0} ? ' in-stock' : ' out-of-stock'">
                         <div class="product-image">
                             <img th:src="${item.imageUrl}" alt="Product image">
+                            <span class="stock-badge"
+                                  th:classappend="${item.stock != null and item.stock > 0} ? ' in-stock' : ' out-of-stock'"
+                                  th:text="${item.stock != null and item.stock > 0} ? 'Available' : 'Out of Stock'">Available</span>
                         </div>
                         <div class="product-info">
                             <h3 th:text="${item.name}">Product Name</h3>

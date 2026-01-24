@@ -325,9 +325,9 @@ body {
 
 .products-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 30px;
-    margin-top: 50px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 40px;
 }
 
 /* Product Card */
@@ -372,6 +372,34 @@ body {
     height: 100%;
     object-fit: cover;
     transition: transform 0.3s ease;
+}
+
+.stock-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #fff;
+    z-index: 2;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.stock-badge.in-stock {
+    background: #16a34a;
+}
+
+.stock-badge.out-of-stock {
+    background: #f97316;
+}
+
+.product-card.out-of-stock .product-image img {
+    filter: blur(2.5px) grayscale(35%);
+    transform: scale(1.02);
 }
 
 .product-card:hover .product-image img {
@@ -527,25 +555,25 @@ body {
 }
 
 .product-info {
-    padding: 22px 22px 20px;
+    padding: 16px 16px 14px;
     flex-grow: 1;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     background: rgba(255, 255, 255, 0.9);
 }
 
 .product-info h3 {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     color: var(--text-dark);
     margin-bottom: 2px;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.35;
 }
 
 .product-category {
     color: var(--text-light);
-    font-size: 0.92rem;
+    font-size: 0.85rem;
     margin-bottom: 2px;
 }
 
@@ -553,8 +581,8 @@ body {
     display: flex;
     align-items: center;
     gap: 5px;
-    margin-bottom: 15px;
-    font-size: 0.9rem;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
 }
 
 .product-rating i {
@@ -572,31 +600,31 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-top: auto;
-    padding-top: 12px;
+    padding-top: 10px;
     border-top: 1px dashed rgba(255, 107, 157, 0.25);
 }
 
 .product-price {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 800;
     color: var(--primary-color);
 }
 
 .product-price s {
     color: var(--text-light);
-    font-size: 1rem;
-    margin-right: 8px;
+    font-size: 0.95rem;
+    margin-right: 6px;
 }
 
 .btn-cart {
     background: var(--primary-color);
     color: white;
     border: none;
-    padding: 10px 16px;
-    min-width: 120px;
+    padding: 8px 12px;
+    min-width: 105px;
     border-radius: 999px;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: 0.2px;
     transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;

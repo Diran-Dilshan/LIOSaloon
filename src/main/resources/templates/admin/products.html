@@ -530,8 +530,8 @@
                                 <div class="form-group">
                                     <label for="status">Status</label>
                                     <select id="status" th:field="*{status}">
-                                        <option value="ACTIVE">Active</option>
-                                        <option value="INACTIVE">Inactive</option>
+                                        <option value="ACTIVE">Available</option>
+                                        <option value="INACTIVE">Out of Stock</option>
                                     </select>
                                 </div>
                             </div>
@@ -586,7 +586,10 @@
                             <td th:text="${item.price}">-</td>
                             <td th:text="${item.description}">-</td>
                             <td th:text="${item.stock}">-</td>
-                            <td><span class="status-pill" th:text="${item.status}">ACTIVE</span></td>
+                            <td>
+                                <span class="status-pill"
+                                      th:text="${item.status != null and #strings.equalsIgnoreCase(item.status, 'ACTIVE') ? 'Available' : 'Out of Stock'}">Available</span>
+                            </td>
                             <td>
                                 <form th:action="@{'/admin/products/' + ${item.id} + '/delete'}" method="post" style="display:inline;">
                                     <button class="btn-delete" type="submit">Delete</button>
